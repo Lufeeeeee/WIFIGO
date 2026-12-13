@@ -1,0 +1,114 @@
+<Window x:Class="WiFiGo.App.DiagnosticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WiFiGO · 连接诊断" Width="880" Height="640" MinWidth="700" MinHeight="480"
+        Icon="/assets/icon.ico"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource WindowBg}" Foreground="{StaticResource TextPrimary}"
+        FontFamily="Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI" FontSize="13">
+    <Window.Resources>
+        <Style x:Key="Muted" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextTertiary}" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="20,16">
+        <!-- 顶栏 -->
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="导出日志" Click="ExportLog" Style="{StaticResource PrimaryButton}" />
+                <Button Content="复制当前页" Click="Copy" Margin="8,0,0,0" />
+                <Button Content="关闭" Click="Close" IsCancel="True" Style="{StaticResource GhostButton}" Margin="8,0,0,0" />
+            </StackPanel>
+            <TextBlock Text="连接诊断" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <TextBlock x:Name="FeedbackText" DockPanel.Dock="Top" Foreground="#B08800" TextWrapping="Wrap"
+                   Margin="0,0,0,8" FontSize="12.5" AutomationProperties.LiveSetting="Polite" />
+
+        <TabControl>
+            <!-- ============ 实时日志（RingLog） ============ -->
+            <TabItem Header="实时日志">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0" Padding="14">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                            <CheckBox x:Name="AutoScrollCheck" DockPanel.Dock="Right" Content="自动滚动"
+                                      IsChecked="True" VerticalAlignment="Center" Margin="0" />
+                            <TextBlock x:Name="LogCountText" Style="{StaticResource Muted}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <ScrollViewer x:Name="LogScroll" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="LogList" AutomationProperties.Name="环形日志">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,1.5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="150" />
+                                                <ColumnDefinition Width="64" />
+                                                <ColumnDefinition Width="110" />
+                                                <ColumnDefinition Width="150" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Ts, StringFormat=HH:mm:ss.fff}" FontFamily="Consolas" FontSize="12"
+                                                       Foreground="{StaticResource TextTertiary}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Level}" FontSize="12" FontWeight="SemiBold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Level}" Value="Warning">
+                                                                <Setter Property="Foreground" Value="#B45309" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Level}" Value="Error">
+                                                                <Setter Property="Foreground" Value="#E5484D" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock Grid.Column="2" Text="{Binding Module}" FontSize="12" Foreground="{StaticResource Accent}" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Event}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="4" Text="{Binding Detail}" FontSize="12" TextWrapping="Wrap"
+                                                       Foreground="{StaticResource TextSecondary}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- ============ 指标摘要 ============ -->
+            <TabItem Header="指标">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0" Padding="14">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="运行时指标（内存态）与 metrics.json（每 5 s 落盘）"
+                                   Style="{StaticResource Muted}" Margin="0,0,0,8" />
+                        <TextBox x:Name="MetricsText" IsReadOnly="True" TextWrapping="Wrap" Padding="12"
+                                 FontFamily="Consolas" FontSize="12"
+                                 Background="#F8FAFC" Foreground="{StaticResource TextPrimary}"
+                                 BorderBrush="{StaticResource CardBorder}"
+                                 VerticalScrollBarVisibility="Auto" />
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- ============ 崩溃目录 ============ -->
+            <TabItem Header="崩溃目录">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0" Padding="14">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                            <Button DockPanel.Dock="Right" Content="刷新" Click="RefreshCrash" />
+                            <TextBlock x:Name="CrashDirText" Style="{StaticResource Muted}" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" Margin="0,0,10,0" />
+                        </DockPanel>
+                        <ListBox x:Name="CrashList"
+                                 MouseDoubleClick="OpenCrashFile"
+                                 ToolTip="双击用记事本打开" />
+                    </DockPanel>
+                </Border>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../WiFiGo.Core/WiFiGo.Core.csproj" />
+    <ProjectReference Include="../WiFiGo.Hotspot/WiFiGo.Hotspot.csproj" />
+    <ProjectReference Include="../WiFiGo.DnsProxy/WiFiGo.DnsProxy.csproj" />
+    <ProjectReference Include="../WiFiGo.Shaping/WiFiGo.Shaping.csproj" />
+  </ItemGroup>
+</Project>

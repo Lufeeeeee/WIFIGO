@@ -1,0 +1,1494 @@
+﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Version="0.4.0" Scope="perMachine" Name="WiFiGO" Language="2052" Codepage="936" Manufacturer="WiFiGO" UpgradeCode="C7A4E5B1-93F2-4D8A-B6C0-5E1F2A9D7301">
+    <SummaryInformation />
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="已安装更新版本的 WiFiGO，安装程序即将退出。" />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="AppIcon" SourceFile="C:\Users\admin\Desktop\wifiGO\src\WiFiGo.App\assets\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="C:\Users\admin\Desktop\wifiGO\installer\license.rtf" />
+    <ui:WixUI Id="WixUI_InstallDir" />
+    <Feature Id="Main" Title="WiFiGO" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="Cmp_StartMenu_Shortcut" />
+    </Feature>
+    <ComponentGroup Id="AppFiles">
+    <Component Bitness="always64" Id="Cmp_Accessibility_dll" Directory="INSTALLFOLDER" Guid="{ec72a339-7088-b937-dc11-ebc6c3fb7e27}">
+      <File Id="File_Accessibility_dll" Name="Accessibility.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Accessibility.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_clretwrc_dll" Directory="INSTALLFOLDER" Guid="{0e761262-782b-04e2-434e-af9687e1bf2f}">
+      <File Id="File_clretwrc_dll" Name="clretwrc.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\clretwrc.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_clrgc_dll" Directory="INSTALLFOLDER" Guid="{5f6e0aa0-c49c-803e-22c5-9a7c9bf4b4af}">
+      <File Id="File_clrgc_dll" Name="clrgc.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\clrgc.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_clrjit_dll" Directory="INSTALLFOLDER" Guid="{fd82f850-d53d-0bd5-df70-9f56f2070063}">
+      <File Id="File_clrjit_dll" Name="clrjit.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\clrjit.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_config_dns_blacklist_txt" Directory="Dir_config" Guid="{56dd521f-c017-d63a-2bdc-b51c9f67c6cb}">
+      <File Id="File_config_dns_blacklist_txt" Name="dns-blacklist.txt" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\config\dns-blacklist.txt" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_config_settings_json" Directory="Dir_config" Guid="{4becd7f9-924d-4bb0-b8a3-4ebd8f294873}">
+      <File Id="File_config_settings_json" Name="settings.json" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\config\settings.json" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_coreclr_dll" Directory="INSTALLFOLDER" Guid="{e1d86768-8e02-911a-56a0-ebbdd033ff03}">
+      <File Id="File_coreclr_dll" Name="coreclr.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\coreclr.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_createdump_exe" Directory="INSTALLFOLDER" Guid="{058b99c3-d9f6-ae38-1269-ecde2663b6de}">
+      <File Id="File_createdump_exe" Name="createdump.exe" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\createdump.exe" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_cs" Guid="{61764bc1-ae89-bdf9-7144-f809f3a2acf3}">
+      <File Id="File_cs_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_PresentationCore_resources_dll" Directory="Dir_cs" Guid="{1ab0c8f6-07b3-b9d1-1cd2-e3362501c98a}">
+      <File Id="File_cs_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_PresentationFramework_resources_dll" Directory="Dir_cs" Guid="{9a2e9f63-3179-32b0-4faa-edfdd8434a8f}">
+      <File Id="File_cs_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_PresentationUI_resources_dll" Directory="Dir_cs" Guid="{c8e7ce96-4754-91e8-ef46-0e0fe7be993e}">
+      <File Id="File_cs_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_ReachFramework_resources_dll" Directory="Dir_cs" Guid="{63d1ed30-aede-6b65-a504-6d90dd341e03}">
+      <File Id="File_cs_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_cs" Guid="{c3ca4a0b-1260-5c19-c31b-3fa6995f42d5}">
+      <File Id="File_cs_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_System_Windows_Forms_Design_resources_dll" Directory="Dir_cs" Guid="{f7c52e4d-343a-04fd-fd2c-7d9e46bb1168}">
+      <File Id="File_cs_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_cs" Guid="{bc85f831-cc89-5f11-d314-7b4f4ca18da4}">
+      <File Id="File_cs_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_System_Windows_Forms_resources_dll" Directory="Dir_cs" Guid="{3a0ca1ae-3632-1800-fff5-e11eb13d6d63}">
+      <File Id="File_cs_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_cs" Guid="{d8c0ebf5-5d7e-cb01-6b06-c7cd59d72999}">
+      <File Id="File_cs_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_System_Xaml_resources_dll" Directory="Dir_cs" Guid="{8bd44521-2335-dc9f-d23d-cb23d5a1c0ef}">
+      <File Id="File_cs_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_UIAutomationClient_resources_dll" Directory="Dir_cs" Guid="{8e867067-e547-9e2a-d875-cbb06d3a34cc}">
+      <File Id="File_cs_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_UIAutomationClientSideProviders_resources_dll" Directory="Dir_cs" Guid="{a48645a4-d0bc-8ab8-728b-9c6606130698}">
+      <File Id="File_cs_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_UIAutomationProvider_resources_dll" Directory="Dir_cs" Guid="{a5c151f0-1831-fb19-211f-a8a692fe1ecc}">
+      <File Id="File_cs_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_UIAutomationTypes_resources_dll" Directory="Dir_cs" Guid="{b7004c24-c376-3717-9014-f262947a0b37}">
+      <File Id="File_cs_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_WindowsBase_resources_dll" Directory="Dir_cs" Guid="{17ef6535-2916-4ab4-4ba7-aabae475cc88}">
+      <File Id="File_cs_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_cs_WindowsFormsIntegration_resources_dll" Directory="Dir_cs" Guid="{38521d34-bd86-dbde-39b3-1af7eaad8f41}">
+      <File Id="File_cs_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\cs\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_D3DCompiler_47_cor3_dll" Directory="INSTALLFOLDER" Guid="{e4db7229-355d-d028-b6f2-4a0b3bcd2897}">
+      <File Id="File_D3DCompiler_47_cor3_dll" Name="D3DCompiler_47_cor3.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\D3DCompiler_47_cor3.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_de" Guid="{49e79674-0fef-33f3-9456-408ef62ba253}">
+      <File Id="File_de_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_PresentationCore_resources_dll" Directory="Dir_de" Guid="{d09d02a3-eaa4-544d-fa7b-b5395aaf4b42}">
+      <File Id="File_de_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_PresentationFramework_resources_dll" Directory="Dir_de" Guid="{f8d30915-0a64-d4cf-79c3-26e2af09e935}">
+      <File Id="File_de_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_PresentationUI_resources_dll" Directory="Dir_de" Guid="{5ec9c5f1-98e9-b9ba-c3a0-0a939729fc11}">
+      <File Id="File_de_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_ReachFramework_resources_dll" Directory="Dir_de" Guid="{9027205e-64f3-050e-0100-e0e969723b83}">
+      <File Id="File_de_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_de" Guid="{28f88a99-1953-317d-4c48-be4dd3de0360}">
+      <File Id="File_de_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_System_Windows_Forms_Design_resources_dll" Directory="Dir_de" Guid="{92161cad-2883-e20c-e110-c9e655276c4d}">
+      <File Id="File_de_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_de" Guid="{25f1fc95-2693-50fe-ab21-7060949bf74a}">
+      <File Id="File_de_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_System_Windows_Forms_resources_dll" Directory="Dir_de" Guid="{b02f9154-a4e5-ba9e-7d11-5bf1f0c0d24c}">
+      <File Id="File_de_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_de" Guid="{5be9b5ef-c880-d471-8daf-ce002c0b1b18}">
+      <File Id="File_de_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_System_Xaml_resources_dll" Directory="Dir_de" Guid="{1d1e5765-4beb-d3cb-9eea-acfaff885b02}">
+      <File Id="File_de_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_UIAutomationClient_resources_dll" Directory="Dir_de" Guid="{6be1c610-1244-ee4b-0fc1-88c1c9d30603}">
+      <File Id="File_de_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_UIAutomationClientSideProviders_resources_dll" Directory="Dir_de" Guid="{0ecd53ad-9640-c83d-3177-d45ec3e47886}">
+      <File Id="File_de_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_UIAutomationProvider_resources_dll" Directory="Dir_de" Guid="{d26a4f6a-e5ec-ead6-8d81-956de7c3cfb5}">
+      <File Id="File_de_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_UIAutomationTypes_resources_dll" Directory="Dir_de" Guid="{0fed15ab-dc01-6cc1-08e5-219e20707add}">
+      <File Id="File_de_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_WindowsBase_resources_dll" Directory="Dir_de" Guid="{b3c1b058-526d-7653-ce8f-dfd610330cfd}">
+      <File Id="File_de_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_de_WindowsFormsIntegration_resources_dll" Directory="Dir_de" Guid="{26f38097-670e-80b5-65ef-a434380d4e84}">
+      <File Id="File_de_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\de\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_DirectWriteForwarder_dll" Directory="INSTALLFOLDER" Guid="{5964a313-d8f6-c5ad-fd3a-227d7d6d75bf}">
+      <File Id="File_DirectWriteForwarder_dll" Name="DirectWriteForwarder.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\DirectWriteForwarder.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_es" Guid="{71d17232-3c4d-20ef-5ac2-68ac7ae3d3e3}">
+      <File Id="File_es_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_PresentationCore_resources_dll" Directory="Dir_es" Guid="{215359d7-1adc-0f19-a5ef-d8f81fc984f8}">
+      <File Id="File_es_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_PresentationFramework_resources_dll" Directory="Dir_es" Guid="{9a18af61-4301-6504-36d7-35ca3069f44f}">
+      <File Id="File_es_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_PresentationUI_resources_dll" Directory="Dir_es" Guid="{039281aa-1941-e5fc-6241-9a2f6920e8f7}">
+      <File Id="File_es_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_ReachFramework_resources_dll" Directory="Dir_es" Guid="{94324457-f268-b66b-f671-d6c6a74317ca}">
+      <File Id="File_es_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_es" Guid="{347af894-ac88-9b87-2331-0e5dce110427}">
+      <File Id="File_es_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_System_Windows_Forms_Design_resources_dll" Directory="Dir_es" Guid="{ade8fca8-5d0b-5a46-cb95-423bf7786dde}">
+      <File Id="File_es_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_es" Guid="{cd2e0159-9dad-ce5d-06f9-78bb7aacedcb}">
+      <File Id="File_es_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_System_Windows_Forms_resources_dll" Directory="Dir_es" Guid="{e9611396-d7b4-ec55-668f-bc6618f281e8}">
+      <File Id="File_es_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_es" Guid="{51f29b2e-e4e2-a4d9-0d8b-4e3234ddeeed}">
+      <File Id="File_es_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_System_Xaml_resources_dll" Directory="Dir_es" Guid="{7553f399-1290-b951-f8d0-63516e408de5}">
+      <File Id="File_es_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_UIAutomationClient_resources_dll" Directory="Dir_es" Guid="{525b5c99-ed92-ee5c-5a5d-6a49fcfb4f78}">
+      <File Id="File_es_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_UIAutomationClientSideProviders_resources_dll" Directory="Dir_es" Guid="{c2615b07-2bea-2069-7fd5-e9faee879f28}">
+      <File Id="File_es_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_UIAutomationProvider_resources_dll" Directory="Dir_es" Guid="{26367a6e-5d9b-d457-4f2d-204f17e22092}">
+      <File Id="File_es_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_UIAutomationTypes_resources_dll" Directory="Dir_es" Guid="{6fff911e-4013-77df-71c6-036b61da4090}">
+      <File Id="File_es_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_WindowsBase_resources_dll" Directory="Dir_es" Guid="{0560d27a-1132-88e3-0eed-68b817833f7e}">
+      <File Id="File_es_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_es_WindowsFormsIntegration_resources_dll" Directory="Dir_es" Guid="{0fef5468-af19-4405-da07-c2108fe77380}">
+      <File Id="File_es_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\es\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_fr" Guid="{ade1f970-09c9-711a-b623-75316cab3c50}">
+      <File Id="File_fr_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_PresentationCore_resources_dll" Directory="Dir_fr" Guid="{107e9998-702f-0f90-1295-cf238e6e04a3}">
+      <File Id="File_fr_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_PresentationFramework_resources_dll" Directory="Dir_fr" Guid="{5e1571ae-ecca-2fa8-0898-d4a78b3e2610}">
+      <File Id="File_fr_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_PresentationUI_resources_dll" Directory="Dir_fr" Guid="{d0625016-e4b7-195f-85da-a1bf99a76576}">
+      <File Id="File_fr_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_ReachFramework_resources_dll" Directory="Dir_fr" Guid="{c0237074-c18f-db7c-5c6b-e63b00942a44}">
+      <File Id="File_fr_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_fr" Guid="{4097411d-9017-8019-605e-a1ceb40dacb5}">
+      <File Id="File_fr_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_System_Windows_Forms_Design_resources_dll" Directory="Dir_fr" Guid="{5c95902a-ffd4-2269-e372-2b0055d8865a}">
+      <File Id="File_fr_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_fr" Guid="{76240c0d-ec2a-4fac-d8fc-efb5b8bc4989}">
+      <File Id="File_fr_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_System_Windows_Forms_resources_dll" Directory="Dir_fr" Guid="{efaa38cf-e657-cfa7-a208-211b16ed2f40}">
+      <File Id="File_fr_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_fr" Guid="{8ef38a29-b594-7f60-7a70-3b645f466443}">
+      <File Id="File_fr_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_System_Xaml_resources_dll" Directory="Dir_fr" Guid="{c36e6ae0-070e-da9e-c404-4b904b93b72d}">
+      <File Id="File_fr_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_UIAutomationClient_resources_dll" Directory="Dir_fr" Guid="{6718cf1b-a986-e634-1760-f0061f4a676b}">
+      <File Id="File_fr_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_UIAutomationClientSideProviders_resources_dll" Directory="Dir_fr" Guid="{6e807b6b-2c52-3a80-35fe-b7fd8a7672a7}">
+      <File Id="File_fr_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_UIAutomationProvider_resources_dll" Directory="Dir_fr" Guid="{7491b1c4-898c-9901-d667-0e6a09e7e392}">
+      <File Id="File_fr_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_UIAutomationTypes_resources_dll" Directory="Dir_fr" Guid="{21b04280-b95e-11e6-7e10-c0efe8ec4e8a}">
+      <File Id="File_fr_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_WindowsBase_resources_dll" Directory="Dir_fr" Guid="{0c301895-be47-5d4b-292c-001c1da2ecc2}">
+      <File Id="File_fr_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_fr_WindowsFormsIntegration_resources_dll" Directory="Dir_fr" Guid="{5314f740-b7c4-3e56-89ed-abca3dbc301c}">
+      <File Id="File_fr_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\fr\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_hostfxr_dll" Directory="INSTALLFOLDER" Guid="{b35fd665-e55c-ab79-0412-9bae4db9105e}">
+      <File Id="File_hostfxr_dll" Name="hostfxr.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\hostfxr.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_hostpolicy_dll" Directory="INSTALLFOLDER" Guid="{74db664c-0cec-9ccf-15f5-5548babcadb1}">
+      <File Id="File_hostpolicy_dll" Name="hostpolicy.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\hostpolicy.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_it" Guid="{067337b3-8d6d-2b58-a78e-d12e76673c09}">
+      <File Id="File_it_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_PresentationCore_resources_dll" Directory="Dir_it" Guid="{0b6715b0-ef8b-176a-c17e-a21ad0bdba5a}">
+      <File Id="File_it_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_PresentationFramework_resources_dll" Directory="Dir_it" Guid="{9cbb1ecf-297e-c113-19c7-91dedb1cdc51}">
+      <File Id="File_it_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_PresentationUI_resources_dll" Directory="Dir_it" Guid="{d2282879-fba5-cf48-99c6-a6b2e6eeb1cc}">
+      <File Id="File_it_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_ReachFramework_resources_dll" Directory="Dir_it" Guid="{3801d308-a4c5-2aa4-cf6a-b062ba450b91}">
+      <File Id="File_it_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_it" Guid="{9c460652-c31a-2ed3-2e44-ba8a561980fb}">
+      <File Id="File_it_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_System_Windows_Forms_Design_resources_dll" Directory="Dir_it" Guid="{c5606de1-cd1d-457f-ba64-73a79eb94e12}">
+      <File Id="File_it_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_it" Guid="{65253a5b-e304-8a82-1ca9-be9ecce4a854}">
+      <File Id="File_it_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_System_Windows_Forms_resources_dll" Directory="Dir_it" Guid="{0fcd3b3d-daeb-dc8c-05fe-d9b625db7b55}">
+      <File Id="File_it_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_it" Guid="{c988ba9a-ef52-f2a7-0ace-7db214875541}">
+      <File Id="File_it_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_System_Xaml_resources_dll" Directory="Dir_it" Guid="{dc1a35da-095b-912d-7fea-0192413ac793}">
+      <File Id="File_it_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_UIAutomationClient_resources_dll" Directory="Dir_it" Guid="{4d8cb570-5b1f-548b-5f8b-be843c0ef84f}">
+      <File Id="File_it_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_UIAutomationClientSideProviders_resources_dll" Directory="Dir_it" Guid="{e3fb6ba9-189d-1c7b-48fd-1a7b1b8296dd}">
+      <File Id="File_it_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_UIAutomationProvider_resources_dll" Directory="Dir_it" Guid="{ff56a3ce-e920-37d2-a2d0-ccf06e6964ba}">
+      <File Id="File_it_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_UIAutomationTypes_resources_dll" Directory="Dir_it" Guid="{cc5eb7fc-b88a-6d9e-a4ac-8d48b3ca3d42}">
+      <File Id="File_it_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_WindowsBase_resources_dll" Directory="Dir_it" Guid="{7a702077-3684-7e15-a737-58d0c67f4167}">
+      <File Id="File_it_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_it_WindowsFormsIntegration_resources_dll" Directory="Dir_it" Guid="{91b9de2a-496b-8284-ba42-8b55dddf6239}">
+      <File Id="File_it_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\it\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_ja" Guid="{9e63e3ba-b5f4-40e8-6662-9967aba5a9b2}">
+      <File Id="File_ja_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_PresentationCore_resources_dll" Directory="Dir_ja" Guid="{b57d4a86-cb3b-bb0e-111f-c9651b1d93ab}">
+      <File Id="File_ja_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_PresentationFramework_resources_dll" Directory="Dir_ja" Guid="{4a4da610-5b5d-0e67-5e22-70ce30af17ce}">
+      <File Id="File_ja_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_PresentationUI_resources_dll" Directory="Dir_ja" Guid="{2d729945-b85e-0626-8c0b-1b253171b7c6}">
+      <File Id="File_ja_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_ReachFramework_resources_dll" Directory="Dir_ja" Guid="{7f2386fe-0f26-b040-6699-13b005602eb7}">
+      <File Id="File_ja_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_ja" Guid="{412b9f2f-f5cb-0e57-706a-dd30bec8aa5e}">
+      <File Id="File_ja_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_System_Windows_Forms_Design_resources_dll" Directory="Dir_ja" Guid="{bb6fb213-efac-d01d-6cef-aee694617825}">
+      <File Id="File_ja_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_ja" Guid="{672ab2a4-9c8d-e531-f12c-376192c6da6e}">
+      <File Id="File_ja_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_System_Windows_Forms_resources_dll" Directory="Dir_ja" Guid="{9ba6f301-3f87-e3f0-a299-5c93088e4bf6}">
+      <File Id="File_ja_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_ja" Guid="{45e18fef-e4f4-2ca5-bd33-00a814278c36}">
+      <File Id="File_ja_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_System_Xaml_resources_dll" Directory="Dir_ja" Guid="{e8ea38cb-9d51-5bf4-0f49-355c347f4267}">
+      <File Id="File_ja_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_UIAutomationClient_resources_dll" Directory="Dir_ja" Guid="{ea773a69-525a-a03f-8cc1-24adacd9d98d}">
+      <File Id="File_ja_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_UIAutomationClientSideProviders_resources_dll" Directory="Dir_ja" Guid="{40e6a1c5-0a7e-051a-94b4-51a4e63edcdb}">
+      <File Id="File_ja_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_UIAutomationProvider_resources_dll" Directory="Dir_ja" Guid="{d3219bd8-1dce-65c9-4752-5ce5586284a4}">
+      <File Id="File_ja_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_UIAutomationTypes_resources_dll" Directory="Dir_ja" Guid="{ef93db69-5e1d-edb1-48e3-263eb5273b3f}">
+      <File Id="File_ja_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_WindowsBase_resources_dll" Directory="Dir_ja" Guid="{d685f36f-3b51-174e-3655-ce5abc5dca5a}">
+      <File Id="File_ja_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ja_WindowsFormsIntegration_resources_dll" Directory="Dir_ja" Guid="{0a0cc0f4-c48b-057b-1566-47d16c019bc3}">
+      <File Id="File_ja_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ja\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_ko" Guid="{90d36cb6-5fdb-fe0b-b3cc-fdb0e99382e4}">
+      <File Id="File_ko_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_PresentationCore_resources_dll" Directory="Dir_ko" Guid="{fb97cbfe-a5ae-a929-49ad-178cc3184d30}">
+      <File Id="File_ko_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_PresentationFramework_resources_dll" Directory="Dir_ko" Guid="{c6d11467-37c3-c416-ed82-b73e48ed42af}">
+      <File Id="File_ko_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_PresentationUI_resources_dll" Directory="Dir_ko" Guid="{5266a53b-58ca-7d25-6d38-7378ebcd770a}">
+      <File Id="File_ko_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_ReachFramework_resources_dll" Directory="Dir_ko" Guid="{14c9a6f6-5e9e-586d-15b4-d2e821249852}">
+      <File Id="File_ko_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_ko" Guid="{56fed78c-72c6-ee66-0381-fe3cb537ebd8}">
+      <File Id="File_ko_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_System_Windows_Forms_Design_resources_dll" Directory="Dir_ko" Guid="{58ab3fbb-73c2-11b1-a1aa-832ca1da8ebb}">
+      <File Id="File_ko_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_ko" Guid="{50d0f07c-626b-9a62-6a92-d236fbf4b99e}">
+      <File Id="File_ko_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_System_Windows_Forms_resources_dll" Directory="Dir_ko" Guid="{cdd8daeb-fed0-d12d-82f3-87c70a3928c9}">
+      <File Id="File_ko_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_ko" Guid="{e2bd543e-7b87-c8ae-4941-51cb4d4c2515}">
+      <File Id="File_ko_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_System_Xaml_resources_dll" Directory="Dir_ko" Guid="{2bc67662-db09-b6c0-41da-b7652c812bed}">
+      <File Id="File_ko_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_UIAutomationClient_resources_dll" Directory="Dir_ko" Guid="{162901d1-2c13-b54c-6179-9dfab087577c}">
+      <File Id="File_ko_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_UIAutomationClientSideProviders_resources_dll" Directory="Dir_ko" Guid="{cee8941c-07f9-4eac-47c9-18a7356605ad}">
+      <File Id="File_ko_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_UIAutomationProvider_resources_dll" Directory="Dir_ko" Guid="{75e4adf0-f9dc-48a1-e03e-daa61df2cfde}">
+      <File Id="File_ko_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_UIAutomationTypes_resources_dll" Directory="Dir_ko" Guid="{ac12d0aa-2476-b4d8-2ec2-45c8d1684c8b}">
+      <File Id="File_ko_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_WindowsBase_resources_dll" Directory="Dir_ko" Guid="{2eba10c3-d256-f475-1d79-868ea23a9b60}">
+      <File Id="File_ko_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ko_WindowsFormsIntegration_resources_dll" Directory="Dir_ko" Guid="{955f9c33-2b94-7aa6-a5a8-df0852c0c6f7}">
+      <File Id="File_ko_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ko\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_CSharp_dll" Directory="INSTALLFOLDER" Guid="{a04f819e-1c5c-125a-dd6f-2587e4e24faf}">
+      <File Id="File_Microsoft_CSharp_dll" Name="Microsoft.CSharp.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.CSharp.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_DiaSymReader_Native_amd64_dll" Directory="INSTALLFOLDER" Guid="{eb2c5360-3ca2-f86a-f795-649ed7a4b338}">
+      <File Id="File_Microsoft_DiaSymReader_Native_amd64_dll" Name="Microsoft.DiaSymReader.Native.amd64.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.DiaSymReader.Native.amd64.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_VisualBasic_Core_dll" Directory="INSTALLFOLDER" Guid="{625d0848-97b0-8e9a-f2a4-ee09a2d1caa5}">
+      <File Id="File_Microsoft_VisualBasic_Core_dll" Name="Microsoft.VisualBasic.Core.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.VisualBasic.Core.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_VisualBasic_dll" Directory="INSTALLFOLDER" Guid="{6fdda9df-5a72-e6d7-1ed4-0ea09b5af0b0}">
+      <File Id="File_Microsoft_VisualBasic_dll" Name="Microsoft.VisualBasic.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.VisualBasic.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_VisualBasic_Forms_dll" Directory="INSTALLFOLDER" Guid="{0352d227-857d-928e-2dbc-42405a85807c}">
+      <File Id="File_Microsoft_VisualBasic_Forms_dll" Name="Microsoft.VisualBasic.Forms.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.VisualBasic.Forms.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_Win32_Primitives_dll" Directory="INSTALLFOLDER" Guid="{6844b938-55ae-d405-a3d1-d5544774bf15}">
+      <File Id="File_Microsoft_Win32_Primitives_dll" Name="Microsoft.Win32.Primitives.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.Win32.Primitives.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_Win32_Registry_AccessControl_dll" Directory="INSTALLFOLDER" Guid="{51fa7168-070b-9556-5b28-7fc7b9a5143e}">
+      <File Id="File_Microsoft_Win32_Registry_AccessControl_dll" Name="Microsoft.Win32.Registry.AccessControl.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.Win32.Registry.AccessControl.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_Win32_Registry_dll" Directory="INSTALLFOLDER" Guid="{96f8a0e2-4f21-5e46-edfe-0a458e5a88d3}">
+      <File Id="File_Microsoft_Win32_Registry_dll" Name="Microsoft.Win32.Registry.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.Win32.Registry.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_Win32_SystemEvents_dll" Directory="INSTALLFOLDER" Guid="{41c9854f-381b-cfd4-e2fa-711f236d234c}">
+      <File Id="File_Microsoft_Win32_SystemEvents_dll" Name="Microsoft.Win32.SystemEvents.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.Win32.SystemEvents.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_Microsoft_Windows_SDK_NET_dll" Directory="INSTALLFOLDER" Guid="{4f08d258-760a-97be-bb60-138c9c123b1f}">
+      <File Id="File_Microsoft_Windows_SDK_NET_dll" Name="Microsoft.Windows.SDK.NET.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\Microsoft.Windows.SDK.NET.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_mscordaccore_dll" Directory="INSTALLFOLDER" Guid="{275b3e66-b129-a627-d786-b3ffe45680fd}">
+      <File Id="File_mscordaccore_dll" Name="mscordaccore.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\mscordaccore.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_mscordaccore_amd64_amd64_8_0_3426_52217_dll" Directory="INSTALLFOLDER" Guid="{a00a2566-1c5f-e270-051a-db0218cb1751}">
+      <File Id="File_mscordaccore_amd64_amd64_8_0_3426_52217_dll" Name="mscordaccore_amd64_amd64_8.0.3426.52217.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\mscordaccore_amd64_amd64_8.0.3426.52217.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_mscordbi_dll" Directory="INSTALLFOLDER" Guid="{940936ad-78a8-025d-4c59-659e8a266dcd}">
+      <File Id="File_mscordbi_dll" Name="mscordbi.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\mscordbi.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_mscorlib_dll" Directory="INSTALLFOLDER" Guid="{74601154-41eb-15e8-f4d4-a43f22d40ea0}">
+      <File Id="File_mscorlib_dll" Name="mscorlib.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\mscorlib.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_mscorrc_dll" Directory="INSTALLFOLDER" Guid="{7aefa2e3-aee8-5cc5-652b-5a75720edf82}">
+      <File Id="File_mscorrc_dll" Name="mscorrc.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\mscorrc.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_msquic_dll" Directory="INSTALLFOLDER" Guid="{0876328c-5bbb-ef57-f0c3-cf874f718952}">
+      <File Id="File_msquic_dll" Name="msquic.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\msquic.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_native_WinDivert_dll" Directory="Dir_native" Guid="{f1120911-6c03-5f33-3e32-db444e90caa9}">
+      <File Id="File_native_WinDivert_dll" Name="WinDivert.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\native\WinDivert.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_native_WinDivert64_sys" Directory="Dir_native" Guid="{d22b0801-df31-51cd-2382-918892828aff}">
+      <File Id="File_native_WinDivert64_sys" Name="WinDivert64.sys" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\native\WinDivert64.sys" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_netstandard_dll" Directory="INSTALLFOLDER" Guid="{8c10cfd1-2d73-0ab4-735b-a9012f623757}">
+      <File Id="File_netstandard_dll" Name="netstandard.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\netstandard.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PenImc_cor3_dll" Directory="INSTALLFOLDER" Guid="{0167d54d-8484-708f-4f8b-cbe051ab67d8}">
+      <File Id="File_PenImc_cor3_dll" Name="PenImc_cor3.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PenImc_cor3.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_pl" Guid="{9eff439c-0b3c-b458-97db-b3a89b282116}">
+      <File Id="File_pl_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_PresentationCore_resources_dll" Directory="Dir_pl" Guid="{ea8f7db3-985d-e96a-0232-ede664c22db0}">
+      <File Id="File_pl_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_PresentationFramework_resources_dll" Directory="Dir_pl" Guid="{baa1bc4c-2a06-e4cb-6544-4230ecdd0136}">
+      <File Id="File_pl_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_PresentationUI_resources_dll" Directory="Dir_pl" Guid="{315ffa90-a265-f6e1-2be3-d4913393224c}">
+      <File Id="File_pl_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_ReachFramework_resources_dll" Directory="Dir_pl" Guid="{809e8fea-6c33-3fe7-ac98-988ca330a1de}">
+      <File Id="File_pl_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_pl" Guid="{babdae06-cac7-b584-306a-8ca3e06b944d}">
+      <File Id="File_pl_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_System_Windows_Forms_Design_resources_dll" Directory="Dir_pl" Guid="{f0b304aa-aaad-3043-eb78-1cc17f79e985}">
+      <File Id="File_pl_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_pl" Guid="{0da2f08a-e514-0b9a-b160-b75dd9668e70}">
+      <File Id="File_pl_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_System_Windows_Forms_resources_dll" Directory="Dir_pl" Guid="{a27a2a32-f7ff-83cf-8296-767f973ad539}">
+      <File Id="File_pl_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_pl" Guid="{2ca79e53-bc41-6096-2e0a-801f29bf6fcd}">
+      <File Id="File_pl_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_System_Xaml_resources_dll" Directory="Dir_pl" Guid="{60c7745c-dfd8-d545-5161-1cfbe79ecd5c}">
+      <File Id="File_pl_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_UIAutomationClient_resources_dll" Directory="Dir_pl" Guid="{9e08794e-1891-c2ed-422a-29982036fd39}">
+      <File Id="File_pl_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_UIAutomationClientSideProviders_resources_dll" Directory="Dir_pl" Guid="{9db71c12-46b7-038e-8cc9-3c81b42023a9}">
+      <File Id="File_pl_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_UIAutomationProvider_resources_dll" Directory="Dir_pl" Guid="{b2cb61a8-127c-b103-7b96-9b3f717d0ad8}">
+      <File Id="File_pl_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_UIAutomationTypes_resources_dll" Directory="Dir_pl" Guid="{2b041ced-2466-7123-7355-2d4a27286511}">
+      <File Id="File_pl_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_WindowsBase_resources_dll" Directory="Dir_pl" Guid="{f2c3f72f-433b-76d9-d15c-2095fe1c31df}">
+      <File Id="File_pl_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pl_WindowsFormsIntegration_resources_dll" Directory="Dir_pl" Guid="{f370ce7d-b1f6-32b6-d625-5e559bbf4388}">
+      <File Id="File_pl_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pl\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationCore_dll" Directory="INSTALLFOLDER" Guid="{38b879a1-ae1d-a91d-eee8-1cfdaca9deea}">
+      <File Id="File_PresentationCore_dll" Name="PresentationCore.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationCore.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_Aero_dll" Directory="INSTALLFOLDER" Guid="{ee1dc82a-243e-b7b9-b434-0b401a7082d2}">
+      <File Id="File_PresentationFramework_Aero_dll" Name="PresentationFramework.Aero.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework.Aero.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_Aero2_dll" Directory="INSTALLFOLDER" Guid="{e79687ab-666c-16c1-4738-75e1fafd433f}">
+      <File Id="File_PresentationFramework_Aero2_dll" Name="PresentationFramework.Aero2.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework.Aero2.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_AeroLite_dll" Directory="INSTALLFOLDER" Guid="{9be80834-b329-0c7c-b070-7b8742452f72}">
+      <File Id="File_PresentationFramework_AeroLite_dll" Name="PresentationFramework.AeroLite.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework.AeroLite.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_Classic_dll" Directory="INSTALLFOLDER" Guid="{77fcc58f-80c9-0353-bb96-3a54d8a7f145}">
+      <File Id="File_PresentationFramework_Classic_dll" Name="PresentationFramework.Classic.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework.Classic.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_dll" Directory="INSTALLFOLDER" Guid="{1fa8ab3a-0eab-097b-2f0a-8505b7675531}">
+      <File Id="File_PresentationFramework_dll" Name="PresentationFramework.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_Luna_dll" Directory="INSTALLFOLDER" Guid="{2ae7540e-2ad7-d8e3-2fe6-555ef17e8278}">
+      <File Id="File_PresentationFramework_Luna_dll" Name="PresentationFramework.Luna.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework.Luna.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_Royale_dll" Directory="INSTALLFOLDER" Guid="{2dbc7caa-6ff6-465f-e7fd-c7be6b85e315}">
+      <File Id="File_PresentationFramework_Royale_dll" Name="PresentationFramework.Royale.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework.Royale.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_SystemCore_dll" Directory="INSTALLFOLDER" Guid="{28a87250-9f5f-e85b-85e5-d909ae93f39f}">
+      <File Id="File_PresentationFramework_SystemCore_dll" Name="PresentationFramework-SystemCore.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework-SystemCore.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_SystemData_dll" Directory="INSTALLFOLDER" Guid="{8d33d994-c665-f05b-e8f4-381afd7352dc}">
+      <File Id="File_PresentationFramework_SystemData_dll" Name="PresentationFramework-SystemData.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework-SystemData.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_SystemDrawing_dll" Directory="INSTALLFOLDER" Guid="{9dfe0b59-9aa6-b627-bf55-e4defca4cab7}">
+      <File Id="File_PresentationFramework_SystemDrawing_dll" Name="PresentationFramework-SystemDrawing.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework-SystemDrawing.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_SystemXml_dll" Directory="INSTALLFOLDER" Guid="{ff9186bf-dab7-051a-d870-293f733eedb9}">
+      <File Id="File_PresentationFramework_SystemXml_dll" Name="PresentationFramework-SystemXml.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework-SystemXml.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationFramework_SystemXmlLinq_dll" Directory="INSTALLFOLDER" Guid="{b4f80050-1bc5-d050-173d-3b302e96fc45}">
+      <File Id="File_PresentationFramework_SystemXmlLinq_dll" Name="PresentationFramework-SystemXmlLinq.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationFramework-SystemXmlLinq.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationNative_cor3_dll" Directory="INSTALLFOLDER" Guid="{216d6a68-436d-959f-96a1-e9d0944679c6}">
+      <File Id="File_PresentationNative_cor3_dll" Name="PresentationNative_cor3.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationNative_cor3.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_PresentationUI_dll" Directory="INSTALLFOLDER" Guid="{bc2e48eb-4d2c-2a32-13d5-b4b4257afb21}">
+      <File Id="File_PresentationUI_dll" Name="PresentationUI.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\PresentationUI.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_pt_BR" Guid="{92cf9c8e-eb4d-1498-99f6-a9ca89b8d66c}">
+      <File Id="File_pt_BR_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_PresentationCore_resources_dll" Directory="Dir_pt_BR" Guid="{42e1ad73-c2c2-a406-6602-17e82b16c635}">
+      <File Id="File_pt_BR_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_PresentationFramework_resources_dll" Directory="Dir_pt_BR" Guid="{22674e5b-82b8-5f2b-7e75-d96e0d5813ec}">
+      <File Id="File_pt_BR_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_PresentationUI_resources_dll" Directory="Dir_pt_BR" Guid="{2a4439fe-eebe-7827-0da5-8f01dd9ebd61}">
+      <File Id="File_pt_BR_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_ReachFramework_resources_dll" Directory="Dir_pt_BR" Guid="{acc602bd-42fe-c418-8d93-7f64af7f4b5d}">
+      <File Id="File_pt_BR_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_pt_BR" Guid="{c16b31b7-20cd-8265-d10a-7679a820001c}">
+      <File Id="File_pt_BR_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_System_Windows_Forms_Design_resources_dll" Directory="Dir_pt_BR" Guid="{a3838678-c89b-190c-7e36-1954ae53087e}">
+      <File Id="File_pt_BR_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_pt_BR" Guid="{d2e0f466-eb07-6bec-7900-62b54e15368f}">
+      <File Id="File_pt_BR_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_System_Windows_Forms_resources_dll" Directory="Dir_pt_BR" Guid="{4d8ad4aa-096b-4cb0-c180-5b3c72710d99}">
+      <File Id="File_pt_BR_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_pt_BR" Guid="{767c034d-7139-769c-380f-d33a1e17a61b}">
+      <File Id="File_pt_BR_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_System_Xaml_resources_dll" Directory="Dir_pt_BR" Guid="{52186fa0-8787-6f6a-7928-7d80f0a5a58c}">
+      <File Id="File_pt_BR_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_UIAutomationClient_resources_dll" Directory="Dir_pt_BR" Guid="{f3a24d3f-cbd7-4a7e-b7c2-5696cae0d646}">
+      <File Id="File_pt_BR_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_UIAutomationClientSideProviders_resources_dll" Directory="Dir_pt_BR" Guid="{5781c0fd-fbf2-fc4a-f238-37c7fb7c11ce}">
+      <File Id="File_pt_BR_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_UIAutomationProvider_resources_dll" Directory="Dir_pt_BR" Guid="{66b7a8b1-5afc-ff0c-0ef5-9a60ad313e09}">
+      <File Id="File_pt_BR_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_UIAutomationTypes_resources_dll" Directory="Dir_pt_BR" Guid="{03036d12-df30-6d63-9286-d03e7d672857}">
+      <File Id="File_pt_BR_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_WindowsBase_resources_dll" Directory="Dir_pt_BR" Guid="{a38c48f9-0516-b7f5-7653-dcaa2fa2cac0}">
+      <File Id="File_pt_BR_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_pt_BR_WindowsFormsIntegration_resources_dll" Directory="Dir_pt_BR" Guid="{597e55f2-bf5b-9670-4224-d91da1c65d86}">
+      <File Id="File_pt_BR_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\pt-BR\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ReachFramework_dll" Directory="INSTALLFOLDER" Guid="{14680089-1751-ce78-b555-c35cc4fdb591}">
+      <File Id="File_ReachFramework_dll" Name="ReachFramework.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ReachFramework.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_README_txt" Directory="INSTALLFOLDER" Guid="{26fd799e-a074-9491-6e9d-a9b91b2aac64}">
+      <File Id="File_README_txt" Name="README.txt" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\README.txt" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_ru" Guid="{5e17d929-c7c8-d79e-e16c-bbaa63253e70}">
+      <File Id="File_ru_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_PresentationCore_resources_dll" Directory="Dir_ru" Guid="{0de46106-87ce-836b-5860-c65baf0e73f6}">
+      <File Id="File_ru_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_PresentationFramework_resources_dll" Directory="Dir_ru" Guid="{3ea02b9e-6684-d5f7-c765-8e91eafff272}">
+      <File Id="File_ru_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_PresentationUI_resources_dll" Directory="Dir_ru" Guid="{33900b78-a3d1-7f8c-39c6-de30d9523393}">
+      <File Id="File_ru_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_ReachFramework_resources_dll" Directory="Dir_ru" Guid="{8a06af47-47ca-51c2-84c5-9293dfead97d}">
+      <File Id="File_ru_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_ru" Guid="{5abafcea-d821-2b30-c2b4-8db3348ab1b6}">
+      <File Id="File_ru_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_System_Windows_Forms_Design_resources_dll" Directory="Dir_ru" Guid="{88599e59-9117-d1f9-6e62-8a6d86f25409}">
+      <File Id="File_ru_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_ru" Guid="{925742e3-02c2-e599-25e5-ccf5b2cc6d66}">
+      <File Id="File_ru_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_System_Windows_Forms_resources_dll" Directory="Dir_ru" Guid="{b2c8e771-94c4-6867-2377-57dec6edfaf9}">
+      <File Id="File_ru_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_ru" Guid="{407c7b58-d8e4-d353-54ed-c33aaece7691}">
+      <File Id="File_ru_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_System_Xaml_resources_dll" Directory="Dir_ru" Guid="{4d15f11f-dc12-1023-e5b3-aa63f344bc22}">
+      <File Id="File_ru_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_UIAutomationClient_resources_dll" Directory="Dir_ru" Guid="{d69949c5-d1d3-fb34-0967-0b8b4aae18db}">
+      <File Id="File_ru_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_UIAutomationClientSideProviders_resources_dll" Directory="Dir_ru" Guid="{557edbb3-0aa0-b41b-7bdf-fa3c31d5545b}">
+      <File Id="File_ru_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_UIAutomationProvider_resources_dll" Directory="Dir_ru" Guid="{7b3f4843-00ca-694c-9b8d-a00ddc7e915b}">
+      <File Id="File_ru_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_UIAutomationTypes_resources_dll" Directory="Dir_ru" Guid="{b9739597-55a7-1152-2965-648afadfc744}">
+      <File Id="File_ru_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_WindowsBase_resources_dll" Directory="Dir_ru" Guid="{56861533-27e3-ce42-79e9-2d5a23bde6e6}">
+      <File Id="File_ru_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_ru_WindowsFormsIntegration_resources_dll" Directory="Dir_ru" Guid="{c041490b-a5dc-3c08-cdf5-07ebcaffceef}">
+      <File Id="File_ru_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\ru\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_AppContext_dll" Directory="INSTALLFOLDER" Guid="{825d35cf-18f9-f3fa-8a0f-ec62287bc7b5}">
+      <File Id="File_System_AppContext_dll" Name="System.AppContext.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.AppContext.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Buffers_dll" Directory="INSTALLFOLDER" Guid="{fef37070-77e0-2139-dd30-2d150b586f4c}">
+      <File Id="File_System_Buffers_dll" Name="System.Buffers.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Buffers.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_CodeDom_dll" Directory="INSTALLFOLDER" Guid="{c3029354-38cb-e456-ee52-5e0711ac087f}">
+      <File Id="File_System_CodeDom_dll" Name="System.CodeDom.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.CodeDom.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Collections_Concurrent_dll" Directory="INSTALLFOLDER" Guid="{16a06efb-7026-5c1d-e5d0-f45cbeb8f2f4}">
+      <File Id="File_System_Collections_Concurrent_dll" Name="System.Collections.Concurrent.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Collections.Concurrent.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Collections_dll" Directory="INSTALLFOLDER" Guid="{84a1c539-d23b-9225-f9bf-a7c7c1ecb804}">
+      <File Id="File_System_Collections_dll" Name="System.Collections.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Collections.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Collections_Immutable_dll" Directory="INSTALLFOLDER" Guid="{933ea1ef-803d-afc5-cec7-0f7d00b253e7}">
+      <File Id="File_System_Collections_Immutable_dll" Name="System.Collections.Immutable.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Collections.Immutable.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Collections_NonGeneric_dll" Directory="INSTALLFOLDER" Guid="{b4f083e3-04ee-642b-e752-4b4327392792}">
+      <File Id="File_System_Collections_NonGeneric_dll" Name="System.Collections.NonGeneric.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Collections.NonGeneric.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Collections_Specialized_dll" Directory="INSTALLFOLDER" Guid="{cb23773a-2fc3-fc31-1d2e-f60fd49c1f2f}">
+      <File Id="File_System_Collections_Specialized_dll" Name="System.Collections.Specialized.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Collections.Specialized.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ComponentModel_Annotations_dll" Directory="INSTALLFOLDER" Guid="{cab0f1d6-642e-d141-c785-38e54d13ab3b}">
+      <File Id="File_System_ComponentModel_Annotations_dll" Name="System.ComponentModel.Annotations.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ComponentModel.Annotations.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ComponentModel_DataAnnotations_dll" Directory="INSTALLFOLDER" Guid="{1e7ea632-1be8-dc7f-0d67-9904687c44e7}">
+      <File Id="File_System_ComponentModel_DataAnnotations_dll" Name="System.ComponentModel.DataAnnotations.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ComponentModel.DataAnnotations.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ComponentModel_dll" Directory="INSTALLFOLDER" Guid="{bfa77e7a-550b-925d-9f17-6ea1687f586e}">
+      <File Id="File_System_ComponentModel_dll" Name="System.ComponentModel.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ComponentModel.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ComponentModel_EventBasedAsync_dll" Directory="INSTALLFOLDER" Guid="{9498ae93-8622-5ebb-f3f9-767426cc4dde}">
+      <File Id="File_System_ComponentModel_EventBasedAsync_dll" Name="System.ComponentModel.EventBasedAsync.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ComponentModel.EventBasedAsync.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ComponentModel_Primitives_dll" Directory="INSTALLFOLDER" Guid="{7a1d8267-2737-7d5e-11e4-8370400cdfad}">
+      <File Id="File_System_ComponentModel_Primitives_dll" Name="System.ComponentModel.Primitives.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ComponentModel.Primitives.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ComponentModel_TypeConverter_dll" Directory="INSTALLFOLDER" Guid="{bbd0f76d-3f17-f16a-4bf3-84484f85f769}">
+      <File Id="File_System_ComponentModel_TypeConverter_dll" Name="System.ComponentModel.TypeConverter.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ComponentModel.TypeConverter.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Configuration_ConfigurationManager_dll" Directory="INSTALLFOLDER" Guid="{48d0165f-83c8-2a2e-a7de-61f7d1f33e66}">
+      <File Id="File_System_Configuration_ConfigurationManager_dll" Name="System.Configuration.ConfigurationManager.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Configuration.ConfigurationManager.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Configuration_dll" Directory="INSTALLFOLDER" Guid="{d131f39b-1016-cc81-0348-250c34526250}">
+      <File Id="File_System_Configuration_dll" Name="System.Configuration.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Configuration.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Console_dll" Directory="INSTALLFOLDER" Guid="{355c1293-4635-dfd5-b437-5e0963b86d48}">
+      <File Id="File_System_Console_dll" Name="System.Console.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Console.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Core_dll" Directory="INSTALLFOLDER" Guid="{e77f633c-5fb5-bfa4-4fe5-fcaf2675a071}">
+      <File Id="File_System_Core_dll" Name="System.Core.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Core.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Data_Common_dll" Directory="INSTALLFOLDER" Guid="{78afb26d-9761-9bcc-d2d9-e2f5caaafd5b}">
+      <File Id="File_System_Data_Common_dll" Name="System.Data.Common.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Data.Common.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Data_DataSetExtensions_dll" Directory="INSTALLFOLDER" Guid="{7ea2eb3d-c288-de24-79f1-625ea5d2c9ff}">
+      <File Id="File_System_Data_DataSetExtensions_dll" Name="System.Data.DataSetExtensions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Data.DataSetExtensions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Data_dll" Directory="INSTALLFOLDER" Guid="{58154e13-819c-98ca-b4a4-e39a25cb6e7e}">
+      <File Id="File_System_Data_dll" Name="System.Data.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Data.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Design_dll" Directory="INSTALLFOLDER" Guid="{6f53e5d4-2987-5e60-1676-f570beac9557}">
+      <File Id="File_System_Design_dll" Name="System.Design.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Design.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_Contracts_dll" Directory="INSTALLFOLDER" Guid="{684b6c0f-d5a9-aade-32a3-4938459c87ed}">
+      <File Id="File_System_Diagnostics_Contracts_dll" Name="System.Diagnostics.Contracts.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.Contracts.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_Debug_dll" Directory="INSTALLFOLDER" Guid="{d501e00b-8936-0898-836f-e146f4a27a2d}">
+      <File Id="File_System_Diagnostics_Debug_dll" Name="System.Diagnostics.Debug.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.Debug.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_DiagnosticSource_dll" Directory="INSTALLFOLDER" Guid="{947e770a-4ed9-b1ad-54a2-cbfcad73da85}">
+      <File Id="File_System_Diagnostics_DiagnosticSource_dll" Name="System.Diagnostics.DiagnosticSource.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.DiagnosticSource.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_EventLog_dll" Directory="INSTALLFOLDER" Guid="{6c627046-2382-2a19-6b15-11a4b3594233}">
+      <File Id="File_System_Diagnostics_EventLog_dll" Name="System.Diagnostics.EventLog.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.EventLog.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_EventLog_Messages_dll" Directory="INSTALLFOLDER" Guid="{f2889d17-82bf-e823-d23c-158402bd6175}">
+      <File Id="File_System_Diagnostics_EventLog_Messages_dll" Name="System.Diagnostics.EventLog.Messages.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.EventLog.Messages.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_FileVersionInfo_dll" Directory="INSTALLFOLDER" Guid="{34077d53-3d82-1090-0738-c7840621b101}">
+      <File Id="File_System_Diagnostics_FileVersionInfo_dll" Name="System.Diagnostics.FileVersionInfo.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.FileVersionInfo.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_PerformanceCounter_dll" Directory="INSTALLFOLDER" Guid="{c3746f35-c1ca-c4cf-e3fa-6adf407cbdbd}">
+      <File Id="File_System_Diagnostics_PerformanceCounter_dll" Name="System.Diagnostics.PerformanceCounter.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.PerformanceCounter.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_Process_dll" Directory="INSTALLFOLDER" Guid="{cf820ed7-4e75-1f74-7a13-623b8c769670}">
+      <File Id="File_System_Diagnostics_Process_dll" Name="System.Diagnostics.Process.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.Process.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_StackTrace_dll" Directory="INSTALLFOLDER" Guid="{45fab6bb-dac9-05ab-e399-0d6a54a398c5}">
+      <File Id="File_System_Diagnostics_StackTrace_dll" Name="System.Diagnostics.StackTrace.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.StackTrace.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_TextWriterTraceListener_dll" Directory="INSTALLFOLDER" Guid="{a32a6479-9c12-23ca-e74d-3fe02a2e09f7}">
+      <File Id="File_System_Diagnostics_TextWriterTraceListener_dll" Name="System.Diagnostics.TextWriterTraceListener.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.TextWriterTraceListener.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_Tools_dll" Directory="INSTALLFOLDER" Guid="{2d5c3c1a-4b06-0a19-4fbd-36a2aec8fab1}">
+      <File Id="File_System_Diagnostics_Tools_dll" Name="System.Diagnostics.Tools.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.Tools.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_TraceSource_dll" Directory="INSTALLFOLDER" Guid="{5793abe6-1f1c-c651-9bbe-412aae722d49}">
+      <File Id="File_System_Diagnostics_TraceSource_dll" Name="System.Diagnostics.TraceSource.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.TraceSource.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Diagnostics_Tracing_dll" Directory="INSTALLFOLDER" Guid="{03617a49-14b8-5c2d-d545-d14a8aec65bc}">
+      <File Id="File_System_Diagnostics_Tracing_dll" Name="System.Diagnostics.Tracing.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Diagnostics.Tracing.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_DirectoryServices_dll" Directory="INSTALLFOLDER" Guid="{c7d1e511-686c-2488-fce8-2c4b9c107b85}">
+      <File Id="File_System_DirectoryServices_dll" Name="System.DirectoryServices.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.DirectoryServices.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_dll" Directory="INSTALLFOLDER" Guid="{a674ffdf-2929-b467-7f3c-47386f6b76bb}">
+      <File Id="File_System_dll" Name="System.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Drawing_Common_dll" Directory="INSTALLFOLDER" Guid="{27812442-e048-f661-4a83-02124fa6af82}">
+      <File Id="File_System_Drawing_Common_dll" Name="System.Drawing.Common.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Drawing.Common.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Drawing_Design_dll" Directory="INSTALLFOLDER" Guid="{2fd9b8ec-20da-3997-ac3d-810e4cd957e0}">
+      <File Id="File_System_Drawing_Design_dll" Name="System.Drawing.Design.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Drawing.Design.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Drawing_dll" Directory="INSTALLFOLDER" Guid="{1f6c6c9a-22ce-e969-ec09-bf7da1c9a386}">
+      <File Id="File_System_Drawing_dll" Name="System.Drawing.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Drawing.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Drawing_Primitives_dll" Directory="INSTALLFOLDER" Guid="{6de2aaf7-7eef-89b1-80d7-b98ee115dc4e}">
+      <File Id="File_System_Drawing_Primitives_dll" Name="System.Drawing.Primitives.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Drawing.Primitives.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Dynamic_Runtime_dll" Directory="INSTALLFOLDER" Guid="{d0546209-48f1-999f-bfca-2ce1773b3903}">
+      <File Id="File_System_Dynamic_Runtime_dll" Name="System.Dynamic.Runtime.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Dynamic.Runtime.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Formats_Asn1_dll" Directory="INSTALLFOLDER" Guid="{e64e9b18-b91c-eabd-0e2c-cb9a7f654782}">
+      <File Id="File_System_Formats_Asn1_dll" Name="System.Formats.Asn1.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Formats.Asn1.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Formats_Tar_dll" Directory="INSTALLFOLDER" Guid="{42700b7c-8190-47ca-ce3e-d5a3042abdc3}">
+      <File Id="File_System_Formats_Tar_dll" Name="System.Formats.Tar.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Formats.Tar.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Globalization_Calendars_dll" Directory="INSTALLFOLDER" Guid="{f85d9ed6-6829-2453-67bc-6fb917e4e44e}">
+      <File Id="File_System_Globalization_Calendars_dll" Name="System.Globalization.Calendars.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Globalization.Calendars.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Globalization_dll" Directory="INSTALLFOLDER" Guid="{d1b2c6b6-b9e6-773d-1147-7585ccc03560}">
+      <File Id="File_System_Globalization_dll" Name="System.Globalization.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Globalization.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Globalization_Extensions_dll" Directory="INSTALLFOLDER" Guid="{11a8d004-944c-3e8d-1e99-56786e8e1ae3}">
+      <File Id="File_System_Globalization_Extensions_dll" Name="System.Globalization.Extensions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Globalization.Extensions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_Compression_Brotli_dll" Directory="INSTALLFOLDER" Guid="{fe86a889-87db-8382-2c35-d28f65bcbfad}">
+      <File Id="File_System_IO_Compression_Brotli_dll" Name="System.IO.Compression.Brotli.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.Compression.Brotli.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_Compression_dll" Directory="INSTALLFOLDER" Guid="{2e9012e7-4f58-88d8-85a9-cec704421703}">
+      <File Id="File_System_IO_Compression_dll" Name="System.IO.Compression.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.Compression.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_Compression_FileSystem_dll" Directory="INSTALLFOLDER" Guid="{faf3d44c-3629-965c-9f6f-fb694c44a7be}">
+      <File Id="File_System_IO_Compression_FileSystem_dll" Name="System.IO.Compression.FileSystem.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.Compression.FileSystem.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_Compression_Native_dll" Directory="INSTALLFOLDER" Guid="{fc11e194-f91c-30bd-64e4-074867b48229}">
+      <File Id="File_System_IO_Compression_Native_dll" Name="System.IO.Compression.Native.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.Compression.Native.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_Compression_ZipFile_dll" Directory="INSTALLFOLDER" Guid="{f4b9534c-1e4c-7f65-48a5-f8d8eafdb304}">
+      <File Id="File_System_IO_Compression_ZipFile_dll" Name="System.IO.Compression.ZipFile.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.Compression.ZipFile.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_dll" Directory="INSTALLFOLDER" Guid="{06db5174-0047-18cf-1d19-c64d491d7f3e}">
+      <File Id="File_System_IO_dll" Name="System.IO.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_FileSystem_AccessControl_dll" Directory="INSTALLFOLDER" Guid="{f1c33bb1-0da9-d1d7-1475-904acd2abb89}">
+      <File Id="File_System_IO_FileSystem_AccessControl_dll" Name="System.IO.FileSystem.AccessControl.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.FileSystem.AccessControl.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_FileSystem_dll" Directory="INSTALLFOLDER" Guid="{c9953d4d-337a-e4aa-5025-ffed7404ddac}">
+      <File Id="File_System_IO_FileSystem_dll" Name="System.IO.FileSystem.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.FileSystem.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_FileSystem_DriveInfo_dll" Directory="INSTALLFOLDER" Guid="{4066d14e-aa34-90ce-73c3-ec18c9ddeeb5}">
+      <File Id="File_System_IO_FileSystem_DriveInfo_dll" Name="System.IO.FileSystem.DriveInfo.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.FileSystem.DriveInfo.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_FileSystem_Primitives_dll" Directory="INSTALLFOLDER" Guid="{5f895b5d-17df-9f95-a898-141960e63afa}">
+      <File Id="File_System_IO_FileSystem_Primitives_dll" Name="System.IO.FileSystem.Primitives.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.FileSystem.Primitives.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_FileSystem_Watcher_dll" Directory="INSTALLFOLDER" Guid="{92462581-971c-a093-5ba4-0a737a0e2117}">
+      <File Id="File_System_IO_FileSystem_Watcher_dll" Name="System.IO.FileSystem.Watcher.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.FileSystem.Watcher.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_IsolatedStorage_dll" Directory="INSTALLFOLDER" Guid="{80789b9d-da6f-5b62-00fa-85d4da977d44}">
+      <File Id="File_System_IO_IsolatedStorage_dll" Name="System.IO.IsolatedStorage.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.IsolatedStorage.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_MemoryMappedFiles_dll" Directory="INSTALLFOLDER" Guid="{42937536-42b5-45d7-8ffa-010b54d562ca}">
+      <File Id="File_System_IO_MemoryMappedFiles_dll" Name="System.IO.MemoryMappedFiles.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.MemoryMappedFiles.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_Packaging_dll" Directory="INSTALLFOLDER" Guid="{47df02ec-b510-d44c-56a0-8acf53c250fc}">
+      <File Id="File_System_IO_Packaging_dll" Name="System.IO.Packaging.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.Packaging.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_Pipes_AccessControl_dll" Directory="INSTALLFOLDER" Guid="{b6de5536-037f-8b9e-af10-7cf317a75feb}">
+      <File Id="File_System_IO_Pipes_AccessControl_dll" Name="System.IO.Pipes.AccessControl.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.Pipes.AccessControl.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_Pipes_dll" Directory="INSTALLFOLDER" Guid="{f4d0a904-1b1f-42d1-14cc-f630f248b60b}">
+      <File Id="File_System_IO_Pipes_dll" Name="System.IO.Pipes.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.Pipes.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_IO_UnmanagedMemoryStream_dll" Directory="INSTALLFOLDER" Guid="{41fd69a0-6eec-37f7-bd25-a8547e5df9c1}">
+      <File Id="File_System_IO_UnmanagedMemoryStream_dll" Name="System.IO.UnmanagedMemoryStream.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.IO.UnmanagedMemoryStream.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Linq_dll" Directory="INSTALLFOLDER" Guid="{513b78b8-7557-eb2d-49c0-2ebfb6a58eea}">
+      <File Id="File_System_Linq_dll" Name="System.Linq.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Linq.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Linq_Expressions_dll" Directory="INSTALLFOLDER" Guid="{a7a636e8-6000-711e-8a0c-b891e8c8624e}">
+      <File Id="File_System_Linq_Expressions_dll" Name="System.Linq.Expressions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Linq.Expressions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Linq_Parallel_dll" Directory="INSTALLFOLDER" Guid="{b209aaed-b51d-8b6f-f1fa-24e4d2f38eab}">
+      <File Id="File_System_Linq_Parallel_dll" Name="System.Linq.Parallel.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Linq.Parallel.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Linq_Queryable_dll" Directory="INSTALLFOLDER" Guid="{06fe5fb1-4a2b-5a93-aa19-1e96345df185}">
+      <File Id="File_System_Linq_Queryable_dll" Name="System.Linq.Queryable.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Linq.Queryable.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Memory_dll" Directory="INSTALLFOLDER" Guid="{413b04cc-e334-6b1a-96bf-7f2471d900bf}">
+      <File Id="File_System_Memory_dll" Name="System.Memory.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Memory.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_dll" Directory="INSTALLFOLDER" Guid="{111ff7e0-ee0b-42c2-9a3c-8f5cdd78b9ba}">
+      <File Id="File_System_Net_dll" Name="System.Net.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_Http_dll" Directory="INSTALLFOLDER" Guid="{6674532b-a85e-8703-ab93-16a171e7fb9a}">
+      <File Id="File_System_Net_Http_dll" Name="System.Net.Http.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.Http.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_Http_Json_dll" Directory="INSTALLFOLDER" Guid="{084c98e1-9350-e5fc-f025-3e6009236158}">
+      <File Id="File_System_Net_Http_Json_dll" Name="System.Net.Http.Json.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.Http.Json.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_HttpListener_dll" Directory="INSTALLFOLDER" Guid="{9a0138d1-fd4e-d2e4-d596-7f18f5bb12ec}">
+      <File Id="File_System_Net_HttpListener_dll" Name="System.Net.HttpListener.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.HttpListener.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_Mail_dll" Directory="INSTALLFOLDER" Guid="{654e0050-988d-5fea-dc3c-8efb7e33db38}">
+      <File Id="File_System_Net_Mail_dll" Name="System.Net.Mail.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.Mail.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_NameResolution_dll" Directory="INSTALLFOLDER" Guid="{e676bf22-fee7-e530-ffd8-da52667d05d5}">
+      <File Id="File_System_Net_NameResolution_dll" Name="System.Net.NameResolution.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.NameResolution.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_NetworkInformation_dll" Directory="INSTALLFOLDER" Guid="{ed547c15-3996-998d-9ebe-582194f7a694}">
+      <File Id="File_System_Net_NetworkInformation_dll" Name="System.Net.NetworkInformation.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.NetworkInformation.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_Ping_dll" Directory="INSTALLFOLDER" Guid="{c33d3b15-3088-9568-eed5-f77c438e415c}">
+      <File Id="File_System_Net_Ping_dll" Name="System.Net.Ping.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.Ping.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_Primitives_dll" Directory="INSTALLFOLDER" Guid="{2bc8e06d-418b-188a-4f06-1260fcdfcfe7}">
+      <File Id="File_System_Net_Primitives_dll" Name="System.Net.Primitives.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.Primitives.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_Quic_dll" Directory="INSTALLFOLDER" Guid="{3fa8163c-b7a3-387f-d203-06325b60bc68}">
+      <File Id="File_System_Net_Quic_dll" Name="System.Net.Quic.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.Quic.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_Requests_dll" Directory="INSTALLFOLDER" Guid="{4c132c80-0acb-8a92-69d5-2554c1f49b91}">
+      <File Id="File_System_Net_Requests_dll" Name="System.Net.Requests.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.Requests.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_Security_dll" Directory="INSTALLFOLDER" Guid="{9ec85993-343a-56bd-e0e0-0b719a22289c}">
+      <File Id="File_System_Net_Security_dll" Name="System.Net.Security.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.Security.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_ServicePoint_dll" Directory="INSTALLFOLDER" Guid="{90d2aef7-bf71-c8b6-8799-b9325da58897}">
+      <File Id="File_System_Net_ServicePoint_dll" Name="System.Net.ServicePoint.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.ServicePoint.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_Sockets_dll" Directory="INSTALLFOLDER" Guid="{d8ee744b-e699-1abe-9a46-6772745faeb7}">
+      <File Id="File_System_Net_Sockets_dll" Name="System.Net.Sockets.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.Sockets.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_WebClient_dll" Directory="INSTALLFOLDER" Guid="{909d122c-05b6-1fbc-ea9d-f4cb67a1a437}">
+      <File Id="File_System_Net_WebClient_dll" Name="System.Net.WebClient.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.WebClient.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_WebHeaderCollection_dll" Directory="INSTALLFOLDER" Guid="{682e28f3-c610-1332-f0f9-49cab6c07bb2}">
+      <File Id="File_System_Net_WebHeaderCollection_dll" Name="System.Net.WebHeaderCollection.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.WebHeaderCollection.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_WebProxy_dll" Directory="INSTALLFOLDER" Guid="{566e84c1-61d9-26b2-32e8-2080c679b8e7}">
+      <File Id="File_System_Net_WebProxy_dll" Name="System.Net.WebProxy.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.WebProxy.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_WebSockets_Client_dll" Directory="INSTALLFOLDER" Guid="{39a7e751-2b4f-7c51-69a3-2079bf67e022}">
+      <File Id="File_System_Net_WebSockets_Client_dll" Name="System.Net.WebSockets.Client.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.WebSockets.Client.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Net_WebSockets_dll" Directory="INSTALLFOLDER" Guid="{46dfa227-f7ce-bc5e-5fd5-d6dd087a9873}">
+      <File Id="File_System_Net_WebSockets_dll" Name="System.Net.WebSockets.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Net.WebSockets.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Numerics_dll" Directory="INSTALLFOLDER" Guid="{3555dec6-9486-9a85-07eb-562be8a6d5a3}">
+      <File Id="File_System_Numerics_dll" Name="System.Numerics.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Numerics.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Numerics_Vectors_dll" Directory="INSTALLFOLDER" Guid="{df054063-b186-5953-3ebd-7b3991fe4b9d}">
+      <File Id="File_System_Numerics_Vectors_dll" Name="System.Numerics.Vectors.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Numerics.Vectors.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ObjectModel_dll" Directory="INSTALLFOLDER" Guid="{d3d2fa67-6f75-7c66-803a-9865afded6fd}">
+      <File Id="File_System_ObjectModel_dll" Name="System.ObjectModel.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ObjectModel.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Printing_dll" Directory="INSTALLFOLDER" Guid="{4ec4b008-66a1-af0d-0be2-62967e2496dd}">
+      <File Id="File_System_Printing_dll" Name="System.Printing.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Printing.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Private_CoreLib_dll" Directory="INSTALLFOLDER" Guid="{bccc6f16-657a-b6a6-057b-f7b1df9a3c47}">
+      <File Id="File_System_Private_CoreLib_dll" Name="System.Private.CoreLib.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Private.CoreLib.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Private_DataContractSerialization_dll" Directory="INSTALLFOLDER" Guid="{be2eb9a0-319f-5680-9c12-5a1831199da3}">
+      <File Id="File_System_Private_DataContractSerialization_dll" Name="System.Private.DataContractSerialization.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Private.DataContractSerialization.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Private_Uri_dll" Directory="INSTALLFOLDER" Guid="{4bd94145-9467-9846-7c4e-b617490ab970}">
+      <File Id="File_System_Private_Uri_dll" Name="System.Private.Uri.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Private.Uri.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Private_Xml_dll" Directory="INSTALLFOLDER" Guid="{7605ab18-1694-90ae-0c84-0fdbce003e23}">
+      <File Id="File_System_Private_Xml_dll" Name="System.Private.Xml.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Private.Xml.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Private_Xml_Linq_dll" Directory="INSTALLFOLDER" Guid="{d0b42c74-1264-e9ed-5183-82efa08ecb04}">
+      <File Id="File_System_Private_Xml_Linq_dll" Name="System.Private.Xml.Linq.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Private.Xml.Linq.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Reflection_DispatchProxy_dll" Directory="INSTALLFOLDER" Guid="{73b1e3db-df20-5846-c249-fa3f785d115e}">
+      <File Id="File_System_Reflection_DispatchProxy_dll" Name="System.Reflection.DispatchProxy.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Reflection.DispatchProxy.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Reflection_dll" Directory="INSTALLFOLDER" Guid="{60c7dfe1-3962-4125-0f42-8b25e603a3ed}">
+      <File Id="File_System_Reflection_dll" Name="System.Reflection.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Reflection.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Reflection_Emit_dll" Directory="INSTALLFOLDER" Guid="{1a4ac658-49c6-0c31-ef04-f1e6022232cb}">
+      <File Id="File_System_Reflection_Emit_dll" Name="System.Reflection.Emit.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Reflection.Emit.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Reflection_Emit_ILGeneration_dll" Directory="INSTALLFOLDER" Guid="{7ce761c0-e545-7fa7-58f1-4a79331b1f0d}">
+      <File Id="File_System_Reflection_Emit_ILGeneration_dll" Name="System.Reflection.Emit.ILGeneration.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Reflection.Emit.ILGeneration.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Reflection_Emit_Lightweight_dll" Directory="INSTALLFOLDER" Guid="{ea84a17c-0555-193e-aeab-acf5ca25f137}">
+      <File Id="File_System_Reflection_Emit_Lightweight_dll" Name="System.Reflection.Emit.Lightweight.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Reflection.Emit.Lightweight.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Reflection_Extensions_dll" Directory="INSTALLFOLDER" Guid="{098c4242-0e5d-60b1-3720-46914123888d}">
+      <File Id="File_System_Reflection_Extensions_dll" Name="System.Reflection.Extensions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Reflection.Extensions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Reflection_Metadata_dll" Directory="INSTALLFOLDER" Guid="{4973ee48-1bf6-b93d-e4a7-812be2f6bda0}">
+      <File Id="File_System_Reflection_Metadata_dll" Name="System.Reflection.Metadata.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Reflection.Metadata.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Reflection_Primitives_dll" Directory="INSTALLFOLDER" Guid="{a3fae730-e551-7506-d831-67a1bda1a3f5}">
+      <File Id="File_System_Reflection_Primitives_dll" Name="System.Reflection.Primitives.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Reflection.Primitives.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Reflection_TypeExtensions_dll" Directory="INSTALLFOLDER" Guid="{003c3549-1957-f306-912f-d5edfd40cae4}">
+      <File Id="File_System_Reflection_TypeExtensions_dll" Name="System.Reflection.TypeExtensions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Reflection.TypeExtensions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Resources_Extensions_dll" Directory="INSTALLFOLDER" Guid="{376e36b2-60ff-8b0f-e2a8-9c2a2648b641}">
+      <File Id="File_System_Resources_Extensions_dll" Name="System.Resources.Extensions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Resources.Extensions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Resources_Reader_dll" Directory="INSTALLFOLDER" Guid="{c9df54af-2bd7-ce29-466c-764b5f9aee90}">
+      <File Id="File_System_Resources_Reader_dll" Name="System.Resources.Reader.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Resources.Reader.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Resources_ResourceManager_dll" Directory="INSTALLFOLDER" Guid="{dd5cf897-2d02-eb1f-5c3d-ad04ad7c25eb}">
+      <File Id="File_System_Resources_ResourceManager_dll" Name="System.Resources.ResourceManager.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Resources.ResourceManager.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Resources_Writer_dll" Directory="INSTALLFOLDER" Guid="{6d31fdf6-e993-d8c9-ac63-8d86b9fee994}">
+      <File Id="File_System_Resources_Writer_dll" Name="System.Resources.Writer.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Resources.Writer.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_CompilerServices_Unsafe_dll" Directory="INSTALLFOLDER" Guid="{b372f953-374c-92e5-1b77-e43de3a20a36}">
+      <File Id="File_System_Runtime_CompilerServices_Unsafe_dll" Name="System.Runtime.CompilerServices.Unsafe.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.CompilerServices.Unsafe.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_CompilerServices_VisualC_dll" Directory="INSTALLFOLDER" Guid="{caf2b39a-d85f-b499-a529-c79f9cf5ae49}">
+      <File Id="File_System_Runtime_CompilerServices_VisualC_dll" Name="System.Runtime.CompilerServices.VisualC.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.CompilerServices.VisualC.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_dll" Directory="INSTALLFOLDER" Guid="{cfbb2b5c-a90c-e5d2-75f6-544f0e522858}">
+      <File Id="File_System_Runtime_dll" Name="System.Runtime.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Extensions_dll" Directory="INSTALLFOLDER" Guid="{945dfca9-fce8-00b3-6448-dfb9c0ec0921}">
+      <File Id="File_System_Runtime_Extensions_dll" Name="System.Runtime.Extensions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Extensions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Handles_dll" Directory="INSTALLFOLDER" Guid="{15949052-2f56-8532-a6ca-a53d790a878f}">
+      <File Id="File_System_Runtime_Handles_dll" Name="System.Runtime.Handles.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Handles.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_InteropServices_dll" Directory="INSTALLFOLDER" Guid="{a779180c-f88b-9c56-e02d-32deef63b764}">
+      <File Id="File_System_Runtime_InteropServices_dll" Name="System.Runtime.InteropServices.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.InteropServices.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_InteropServices_JavaScript_dll" Directory="INSTALLFOLDER" Guid="{954a714b-20ee-7936-7adf-44a72ed87127}">
+      <File Id="File_System_Runtime_InteropServices_JavaScript_dll" Name="System.Runtime.InteropServices.JavaScript.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.InteropServices.JavaScript.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_InteropServices_RuntimeInformation_dll" Directory="INSTALLFOLDER" Guid="{463c6599-a3b5-aadf-4570-eb95d86310b8}">
+      <File Id="File_System_Runtime_InteropServices_RuntimeInformation_dll" Name="System.Runtime.InteropServices.RuntimeInformation.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.InteropServices.RuntimeInformation.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Intrinsics_dll" Directory="INSTALLFOLDER" Guid="{3f7e8b28-41ba-d6aa-231a-ada34cb85a58}">
+      <File Id="File_System_Runtime_Intrinsics_dll" Name="System.Runtime.Intrinsics.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Intrinsics.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Loader_dll" Directory="INSTALLFOLDER" Guid="{26dda1f5-1800-6c24-edde-11808faf3814}">
+      <File Id="File_System_Runtime_Loader_dll" Name="System.Runtime.Loader.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Loader.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Numerics_dll" Directory="INSTALLFOLDER" Guid="{d271976e-f698-384f-8d4a-8092195d5349}">
+      <File Id="File_System_Runtime_Numerics_dll" Name="System.Runtime.Numerics.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Numerics.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Serialization_dll" Directory="INSTALLFOLDER" Guid="{b3750820-2c42-d7c6-7a1c-c0fddf10ee7d}">
+      <File Id="File_System_Runtime_Serialization_dll" Name="System.Runtime.Serialization.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Serialization.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Serialization_Formatters_dll" Directory="INSTALLFOLDER" Guid="{57bad482-5067-b201-a2a1-fafa17102728}">
+      <File Id="File_System_Runtime_Serialization_Formatters_dll" Name="System.Runtime.Serialization.Formatters.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Serialization.Formatters.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Serialization_Json_dll" Directory="INSTALLFOLDER" Guid="{eae85b22-0714-4976-4e30-e700ebf72734}">
+      <File Id="File_System_Runtime_Serialization_Json_dll" Name="System.Runtime.Serialization.Json.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Serialization.Json.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Serialization_Primitives_dll" Directory="INSTALLFOLDER" Guid="{2ea423d6-4605-cbfc-e7f5-fb876a866e25}">
+      <File Id="File_System_Runtime_Serialization_Primitives_dll" Name="System.Runtime.Serialization.Primitives.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Serialization.Primitives.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Runtime_Serialization_Xml_dll" Directory="INSTALLFOLDER" Guid="{5c812a0d-55c5-7295-22cc-1483887b9a4a}">
+      <File Id="File_System_Runtime_Serialization_Xml_dll" Name="System.Runtime.Serialization.Xml.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Runtime.Serialization.Xml.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_AccessControl_dll" Directory="INSTALLFOLDER" Guid="{3d2db02b-6985-90e5-3285-5e6c0555f14d}">
+      <File Id="File_System_Security_AccessControl_dll" Name="System.Security.AccessControl.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.AccessControl.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Claims_dll" Directory="INSTALLFOLDER" Guid="{891808ae-e45d-a692-0b4c-0991ce87e272}">
+      <File Id="File_System_Security_Claims_dll" Name="System.Security.Claims.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Claims.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_Algorithms_dll" Directory="INSTALLFOLDER" Guid="{db9e7bc3-7e6d-3b86-482a-d3a791ca75c1}">
+      <File Id="File_System_Security_Cryptography_Algorithms_dll" Name="System.Security.Cryptography.Algorithms.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.Algorithms.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_Cng_dll" Directory="INSTALLFOLDER" Guid="{2d17d42f-fb7a-02ff-3aa2-63d54188ebd8}">
+      <File Id="File_System_Security_Cryptography_Cng_dll" Name="System.Security.Cryptography.Cng.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.Cng.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_Csp_dll" Directory="INSTALLFOLDER" Guid="{69dbe10b-2857-c317-3291-cb91c1ed4470}">
+      <File Id="File_System_Security_Cryptography_Csp_dll" Name="System.Security.Cryptography.Csp.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.Csp.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_dll" Directory="INSTALLFOLDER" Guid="{edb23e56-2a33-acd7-621a-65d418df56d1}">
+      <File Id="File_System_Security_Cryptography_dll" Name="System.Security.Cryptography.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_Encoding_dll" Directory="INSTALLFOLDER" Guid="{52138cc9-3da6-1e06-fa05-caa7e7ad23e7}">
+      <File Id="File_System_Security_Cryptography_Encoding_dll" Name="System.Security.Cryptography.Encoding.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.Encoding.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_OpenSsl_dll" Directory="INSTALLFOLDER" Guid="{45adf146-bcdd-3079-d740-4ef40fbe9b79}">
+      <File Id="File_System_Security_Cryptography_OpenSsl_dll" Name="System.Security.Cryptography.OpenSsl.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.OpenSsl.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_Pkcs_dll" Directory="INSTALLFOLDER" Guid="{14a4686c-c6d9-d34d-7f21-8a7fa5eddb50}">
+      <File Id="File_System_Security_Cryptography_Pkcs_dll" Name="System.Security.Cryptography.Pkcs.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.Pkcs.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_Primitives_dll" Directory="INSTALLFOLDER" Guid="{a39de482-74fb-afd3-8a80-2938ab83fa8f}">
+      <File Id="File_System_Security_Cryptography_Primitives_dll" Name="System.Security.Cryptography.Primitives.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.Primitives.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_ProtectedData_dll" Directory="INSTALLFOLDER" Guid="{10791547-ded4-e65b-0b92-c411c5dc49b1}">
+      <File Id="File_System_Security_Cryptography_ProtectedData_dll" Name="System.Security.Cryptography.ProtectedData.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.ProtectedData.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_X509Certificates_dll" Directory="INSTALLFOLDER" Guid="{839a39c6-3785-ea2b-c3e7-b0856aaf5a15}">
+      <File Id="File_System_Security_Cryptography_X509Certificates_dll" Name="System.Security.Cryptography.X509Certificates.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.X509Certificates.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Cryptography_Xml_dll" Directory="INSTALLFOLDER" Guid="{1b003e83-0efd-26cc-83ee-a2942695364c}">
+      <File Id="File_System_Security_Cryptography_Xml_dll" Name="System.Security.Cryptography.Xml.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Cryptography.Xml.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_dll" Directory="INSTALLFOLDER" Guid="{e6a266e2-83f9-908d-72dd-573e3ddf65ec}">
+      <File Id="File_System_Security_dll" Name="System.Security.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Permissions_dll" Directory="INSTALLFOLDER" Guid="{15b1c2ed-0c49-2615-2e2e-2b4e04216d0d}">
+      <File Id="File_System_Security_Permissions_dll" Name="System.Security.Permissions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Permissions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Principal_dll" Directory="INSTALLFOLDER" Guid="{0d88121e-45bf-22f6-1cca-363b73b13472}">
+      <File Id="File_System_Security_Principal_dll" Name="System.Security.Principal.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Principal.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_Principal_Windows_dll" Directory="INSTALLFOLDER" Guid="{459e4d64-7c30-6030-8e66-df3174ef049f}">
+      <File Id="File_System_Security_Principal_Windows_dll" Name="System.Security.Principal.Windows.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.Principal.Windows.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Security_SecureString_dll" Directory="INSTALLFOLDER" Guid="{ef93ae26-1b7b-9a5f-d0cc-42ed2490cbf1}">
+      <File Id="File_System_Security_SecureString_dll" Name="System.Security.SecureString.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Security.SecureString.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ServiceModel_Web_dll" Directory="INSTALLFOLDER" Guid="{0a1a4081-36cd-9cf5-2b62-8bc7dd721a1f}">
+      <File Id="File_System_ServiceModel_Web_dll" Name="System.ServiceModel.Web.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ServiceModel.Web.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ServiceProcess_dll" Directory="INSTALLFOLDER" Guid="{b09b7e90-de39-d073-f92c-6fe4a8ebb200}">
+      <File Id="File_System_ServiceProcess_dll" Name="System.ServiceProcess.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ServiceProcess.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Text_Encoding_CodePages_dll" Directory="INSTALLFOLDER" Guid="{8f909cda-6715-5ec1-b7e2-feb9c48721a4}">
+      <File Id="File_System_Text_Encoding_CodePages_dll" Name="System.Text.Encoding.CodePages.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Text.Encoding.CodePages.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Text_Encoding_dll" Directory="INSTALLFOLDER" Guid="{da8ea9b6-03ad-7703-0638-ae18d852f153}">
+      <File Id="File_System_Text_Encoding_dll" Name="System.Text.Encoding.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Text.Encoding.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Text_Encoding_Extensions_dll" Directory="INSTALLFOLDER" Guid="{0c6d6e1d-9939-2ac3-4c87-9f409cf1cfe5}">
+      <File Id="File_System_Text_Encoding_Extensions_dll" Name="System.Text.Encoding.Extensions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Text.Encoding.Extensions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Text_Encodings_Web_dll" Directory="INSTALLFOLDER" Guid="{61b7ea9b-39b6-3446-8888-6681a2c681bb}">
+      <File Id="File_System_Text_Encodings_Web_dll" Name="System.Text.Encodings.Web.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Text.Encodings.Web.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Text_Json_dll" Directory="INSTALLFOLDER" Guid="{11a43862-cf16-b40a-b99a-974f68fe19f0}">
+      <File Id="File_System_Text_Json_dll" Name="System.Text.Json.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Text.Json.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Text_RegularExpressions_dll" Directory="INSTALLFOLDER" Guid="{2fac2db4-8f34-3115-5838-129909c4e5d2}">
+      <File Id="File_System_Text_RegularExpressions_dll" Name="System.Text.RegularExpressions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Text.RegularExpressions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_AccessControl_dll" Directory="INSTALLFOLDER" Guid="{5bfe1bec-62c6-27d8-daf3-836da57d4216}">
+      <File Id="File_System_Threading_AccessControl_dll" Name="System.Threading.AccessControl.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.AccessControl.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_Channels_dll" Directory="INSTALLFOLDER" Guid="{b1af0061-d7ac-1137-c625-b020c9852f1d}">
+      <File Id="File_System_Threading_Channels_dll" Name="System.Threading.Channels.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.Channels.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_dll" Directory="INSTALLFOLDER" Guid="{39da6487-ca54-e294-57e1-c495a496c702}">
+      <File Id="File_System_Threading_dll" Name="System.Threading.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_Overlapped_dll" Directory="INSTALLFOLDER" Guid="{cbdba98a-9c26-d709-16a9-3f487b998d53}">
+      <File Id="File_System_Threading_Overlapped_dll" Name="System.Threading.Overlapped.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.Overlapped.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_Tasks_Dataflow_dll" Directory="INSTALLFOLDER" Guid="{5653ed47-612d-4058-a36e-78c3a3200508}">
+      <File Id="File_System_Threading_Tasks_Dataflow_dll" Name="System.Threading.Tasks.Dataflow.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.Tasks.Dataflow.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_Tasks_dll" Directory="INSTALLFOLDER" Guid="{a01a12b0-0aca-d8aa-8a87-9519c32d01e7}">
+      <File Id="File_System_Threading_Tasks_dll" Name="System.Threading.Tasks.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.Tasks.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_Tasks_Extensions_dll" Directory="INSTALLFOLDER" Guid="{b475ac49-a11c-f7b7-de3b-992260a37639}">
+      <File Id="File_System_Threading_Tasks_Extensions_dll" Name="System.Threading.Tasks.Extensions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.Tasks.Extensions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_Tasks_Parallel_dll" Directory="INSTALLFOLDER" Guid="{be348d32-2a85-ef33-1509-b56b3f85cb12}">
+      <File Id="File_System_Threading_Tasks_Parallel_dll" Name="System.Threading.Tasks.Parallel.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.Tasks.Parallel.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_Thread_dll" Directory="INSTALLFOLDER" Guid="{8b79780c-8148-7570-d033-f07a2db2d011}">
+      <File Id="File_System_Threading_Thread_dll" Name="System.Threading.Thread.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.Thread.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_ThreadPool_dll" Directory="INSTALLFOLDER" Guid="{40185a2d-62b3-33a2-fbc3-2370603ed197}">
+      <File Id="File_System_Threading_ThreadPool_dll" Name="System.Threading.ThreadPool.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.ThreadPool.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Threading_Timer_dll" Directory="INSTALLFOLDER" Guid="{027dd507-b783-f822-72f8-e1b21203d4a7}">
+      <File Id="File_System_Threading_Timer_dll" Name="System.Threading.Timer.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Threading.Timer.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Transactions_dll" Directory="INSTALLFOLDER" Guid="{687d8940-b737-af26-c243-d0b4264836ca}">
+      <File Id="File_System_Transactions_dll" Name="System.Transactions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Transactions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Transactions_Local_dll" Directory="INSTALLFOLDER" Guid="{0a8352d7-5752-35a4-0ec2-f55cc394d119}">
+      <File Id="File_System_Transactions_Local_dll" Name="System.Transactions.Local.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Transactions.Local.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_ValueTuple_dll" Directory="INSTALLFOLDER" Guid="{ba09fbbd-6712-a312-3dba-c03bca9dee7d}">
+      <File Id="File_System_ValueTuple_dll" Name="System.ValueTuple.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.ValueTuple.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Web_dll" Directory="INSTALLFOLDER" Guid="{aa222a73-716c-970d-1799-689235df81d4}">
+      <File Id="File_System_Web_dll" Name="System.Web.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Web.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Web_HttpUtility_dll" Directory="INSTALLFOLDER" Guid="{8a730cd7-084d-c5d9-81c1-e2f62cc4491b}">
+      <File Id="File_System_Web_HttpUtility_dll" Name="System.Web.HttpUtility.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Web.HttpUtility.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Windows_Controls_Ribbon_dll" Directory="INSTALLFOLDER" Guid="{d167f438-b01c-6a03-4018-96371b8c40d5}">
+      <File Id="File_System_Windows_Controls_Ribbon_dll" Name="System.Windows.Controls.Ribbon.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Windows.Controls.Ribbon.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Windows_dll" Directory="INSTALLFOLDER" Guid="{2b2b30a4-a6f0-e367-466a-92ae634f18ce}">
+      <File Id="File_System_Windows_dll" Name="System.Windows.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Windows.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Windows_Extensions_dll" Directory="INSTALLFOLDER" Guid="{5113ae9c-e93a-3bc7-cbab-14788b2c595a}">
+      <File Id="File_System_Windows_Extensions_dll" Name="System.Windows.Extensions.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Windows.Extensions.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Windows_Forms_Design_dll" Directory="INSTALLFOLDER" Guid="{30aa5289-c32c-4f5b-5af5-e80eba238720}">
+      <File Id="File_System_Windows_Forms_Design_dll" Name="System.Windows.Forms.Design.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Windows.Forms.Design.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Windows_Forms_Design_Editors_dll" Directory="INSTALLFOLDER" Guid="{12ddf98c-7778-69fe-4166-f641dc62b2ca}">
+      <File Id="File_System_Windows_Forms_Design_Editors_dll" Name="System.Windows.Forms.Design.Editors.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Windows.Forms.Design.Editors.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Windows_Forms_dll" Directory="INSTALLFOLDER" Guid="{8bd4a031-2b1d-fe61-1808-5a41dbc0587d}">
+      <File Id="File_System_Windows_Forms_dll" Name="System.Windows.Forms.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Windows.Forms.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Windows_Forms_Primitives_dll" Directory="INSTALLFOLDER" Guid="{5ad5ee24-4c26-a2d3-0a79-068481e04b6e}">
+      <File Id="File_System_Windows_Forms_Primitives_dll" Name="System.Windows.Forms.Primitives.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Windows.Forms.Primitives.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Windows_Input_Manipulations_dll" Directory="INSTALLFOLDER" Guid="{08a5d81c-c314-cfc1-6b79-8da7120c7158}">
+      <File Id="File_System_Windows_Input_Manipulations_dll" Name="System.Windows.Input.Manipulations.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Windows.Input.Manipulations.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Windows_Presentation_dll" Directory="INSTALLFOLDER" Guid="{1b64b36a-d9b6-d88e-d898-4b83753df8a9}">
+      <File Id="File_System_Windows_Presentation_dll" Name="System.Windows.Presentation.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Windows.Presentation.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xaml_dll" Directory="INSTALLFOLDER" Guid="{3835c7c4-e54b-846d-3760-69a46cb762a9}">
+      <File Id="File_System_Xaml_dll" Name="System.Xaml.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xaml.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xml_dll" Directory="INSTALLFOLDER" Guid="{63946fb7-f413-eb06-51cd-78e9cff89fd9}">
+      <File Id="File_System_Xml_dll" Name="System.Xml.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xml.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xml_Linq_dll" Directory="INSTALLFOLDER" Guid="{af810015-97d3-e577-8d39-f40e3b9a39c4}">
+      <File Id="File_System_Xml_Linq_dll" Name="System.Xml.Linq.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xml.Linq.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xml_ReaderWriter_dll" Directory="INSTALLFOLDER" Guid="{3e4e187f-c72f-8677-6adc-14ec2f5157c7}">
+      <File Id="File_System_Xml_ReaderWriter_dll" Name="System.Xml.ReaderWriter.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xml.ReaderWriter.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xml_Serialization_dll" Directory="INSTALLFOLDER" Guid="{e5256e4c-f22a-4b27-a65c-6675750c4c68}">
+      <File Id="File_System_Xml_Serialization_dll" Name="System.Xml.Serialization.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xml.Serialization.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xml_XDocument_dll" Directory="INSTALLFOLDER" Guid="{61ef49c2-e938-27d0-acdb-556bdd4e3e40}">
+      <File Id="File_System_Xml_XDocument_dll" Name="System.Xml.XDocument.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xml.XDocument.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xml_XmlDocument_dll" Directory="INSTALLFOLDER" Guid="{496b7aff-2337-07f3-4bf0-390bc47d88d9}">
+      <File Id="File_System_Xml_XmlDocument_dll" Name="System.Xml.XmlDocument.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xml.XmlDocument.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xml_XmlSerializer_dll" Directory="INSTALLFOLDER" Guid="{b20055c4-6e23-a2f0-0aa3-46e46285cd16}">
+      <File Id="File_System_Xml_XmlSerializer_dll" Name="System.Xml.XmlSerializer.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xml.XmlSerializer.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xml_XPath_dll" Directory="INSTALLFOLDER" Guid="{720ec1ef-1059-0aba-7e7b-dacad36245f2}">
+      <File Id="File_System_Xml_XPath_dll" Name="System.Xml.XPath.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xml.XPath.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_System_Xml_XPath_XDocument_dll" Directory="INSTALLFOLDER" Guid="{776f9fbe-06e0-69a1-dacf-e86fcbf94320}">
+      <File Id="File_System_Xml_XPath_XDocument_dll" Name="System.Xml.XPath.XDocument.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\System.Xml.XPath.XDocument.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_tr" Guid="{bbacf7c2-da86-a665-556d-38830c776a41}">
+      <File Id="File_tr_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_PresentationCore_resources_dll" Directory="Dir_tr" Guid="{8c9c8cd5-ac60-5b0a-28d0-4fd2e77ffe41}">
+      <File Id="File_tr_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_PresentationFramework_resources_dll" Directory="Dir_tr" Guid="{c5e13056-2e30-a923-c2f2-f5fcf95684d8}">
+      <File Id="File_tr_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_PresentationUI_resources_dll" Directory="Dir_tr" Guid="{6495e7b9-66ab-9a7c-e7d7-f35fea9959c9}">
+      <File Id="File_tr_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_ReachFramework_resources_dll" Directory="Dir_tr" Guid="{48d888ad-8ca6-3cb9-f82a-2d52db2c6c33}">
+      <File Id="File_tr_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_tr" Guid="{592f43c2-4944-2128-97df-be4ebdc7329f}">
+      <File Id="File_tr_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_System_Windows_Forms_Design_resources_dll" Directory="Dir_tr" Guid="{60473f52-7ea6-b27c-f84d-3cdf07bb8220}">
+      <File Id="File_tr_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_tr" Guid="{11c134d8-ab1a-f1fc-11b7-bb860e03fb83}">
+      <File Id="File_tr_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_System_Windows_Forms_resources_dll" Directory="Dir_tr" Guid="{a6b736b2-cdc9-e6ed-ec66-4da7bff494c7}">
+      <File Id="File_tr_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_tr" Guid="{f91e9ce5-6e1a-1f95-427f-937af5770bd7}">
+      <File Id="File_tr_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_System_Xaml_resources_dll" Directory="Dir_tr" Guid="{e4e5f631-3884-115f-43d1-16cd60f37d4e}">
+      <File Id="File_tr_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_UIAutomationClient_resources_dll" Directory="Dir_tr" Guid="{9786ac8d-790d-3b19-a602-812fb1ed2105}">
+      <File Id="File_tr_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_UIAutomationClientSideProviders_resources_dll" Directory="Dir_tr" Guid="{2d2a1af5-eff0-2082-e375-d1e34381d859}">
+      <File Id="File_tr_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_UIAutomationProvider_resources_dll" Directory="Dir_tr" Guid="{c4e06e5e-4215-d0e3-fb97-37f24100df52}">
+      <File Id="File_tr_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_UIAutomationTypes_resources_dll" Directory="Dir_tr" Guid="{6f22d60e-b41f-38fe-0271-f10f04ffee27}">
+      <File Id="File_tr_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_WindowsBase_resources_dll" Directory="Dir_tr" Guid="{299e4686-34f4-ffe0-eb2a-fe9edf8713f9}">
+      <File Id="File_tr_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_tr_WindowsFormsIntegration_resources_dll" Directory="Dir_tr" Guid="{bb831d08-448d-f54d-308f-eb0ed711eacd}">
+      <File Id="File_tr_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\tr\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_UIAutomationClient_dll" Directory="INSTALLFOLDER" Guid="{8fde6c47-c522-0772-2330-631e26e21169}">
+      <File Id="File_UIAutomationClient_dll" Name="UIAutomationClient.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\UIAutomationClient.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_UIAutomationClientSideProviders_dll" Directory="INSTALLFOLDER" Guid="{3f97dd13-6b6d-e029-8d2d-899beb8fdec8}">
+      <File Id="File_UIAutomationClientSideProviders_dll" Name="UIAutomationClientSideProviders.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\UIAutomationClientSideProviders.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_UIAutomationProvider_dll" Directory="INSTALLFOLDER" Guid="{cb5d061e-a83a-248e-b848-1f45e9836ee7}">
+      <File Id="File_UIAutomationProvider_dll" Name="UIAutomationProvider.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\UIAutomationProvider.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_UIAutomationTypes_dll" Directory="INSTALLFOLDER" Guid="{e8d79e79-63fe-0fa3-a6d0-01fc50ca6da6}">
+      <File Id="File_UIAutomationTypes_dll" Name="UIAutomationTypes.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\UIAutomationTypes.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_vcruntime140_cor3_dll" Directory="INSTALLFOLDER" Guid="{d2b36a3e-4766-55dc-7c6c-8fca3cff3b53}">
+      <File Id="File_vcruntime140_cor3_dll" Name="vcruntime140_cor3.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\vcruntime140_cor3.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_App_deps_json" Directory="INSTALLFOLDER" Guid="{2b7df8de-8e08-ef54-9b31-a1a91a3a5a1a}">
+      <File Id="File_WiFiGo_App_deps_json" Name="WiFiGo.App.deps.json" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.App.deps.json" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_App_dll" Directory="INSTALLFOLDER" Guid="{ec22f4da-8e6b-9768-aef7-17f8f60c2c68}">
+      <File Id="File_WiFiGo_App_dll" Name="WiFiGo.App.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.App.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_App_exe" Directory="INSTALLFOLDER" Guid="{3c174250-87d1-af35-7ac6-f652ca6fd93d}">
+      <File Id="File_WiFiGo_App_exe" Name="WiFiGo.App.exe" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.App.exe" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_App_runtimeconfig_json" Directory="INSTALLFOLDER" Guid="{2af61f36-9423-a559-4aeb-63acb0a76983}">
+      <File Id="File_WiFiGo_App_runtimeconfig_json" Name="WiFiGo.App.runtimeconfig.json" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.App.runtimeconfig.json" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_Core_dll" Directory="INSTALLFOLDER" Guid="{b5b3488e-58fb-9ec7-cb38-ea7128642c2e}">
+      <File Id="File_WiFiGo_Core_dll" Name="WiFiGo.Core.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.Core.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_DnsProxy_dll" Directory="INSTALLFOLDER" Guid="{ccdb83bf-2f83-6349-6e74-07a8d2f7a0ab}">
+      <File Id="File_WiFiGo_DnsProxy_dll" Name="WiFiGo.DnsProxy.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.DnsProxy.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_Features_dll" Directory="INSTALLFOLDER" Guid="{553baee0-c9a3-7ecb-41e2-7cde72690e15}">
+      <File Id="File_WiFiGo_Features_dll" Name="WiFiGo.Features.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.Features.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_Hotspot_dll" Directory="INSTALLFOLDER" Guid="{e0adc45e-d670-338f-28a3-a2de010ba9ab}">
+      <File Id="File_WiFiGo_Hotspot_dll" Name="WiFiGo.Hotspot.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.Hotspot.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_PacketEngine_dll" Directory="INSTALLFOLDER" Guid="{a6f7f083-268a-4c02-f33c-e47d8a9a9af8}">
+      <File Id="File_WiFiGo_PacketEngine_dll" Name="WiFiGo.PacketEngine.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.PacketEngine.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_Probe_dll" Directory="INSTALLFOLDER" Guid="{98a4105d-f341-8b63-d8dd-a1cfb34bacf3}">
+      <File Id="File_WiFiGo_Probe_dll" Name="WiFiGo.Probe.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.Probe.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_Shaping_dll" Directory="INSTALLFOLDER" Guid="{aec09ed8-3075-9bc5-096f-28ec583547f0}">
+      <File Id="File_WiFiGo_Shaping_dll" Name="WiFiGo.Shaping.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.Shaping.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_Watchdog_deps_json" Directory="INSTALLFOLDER" Guid="{b9ef13c3-8853-5261-3cbd-7ffe7820ced7}">
+      <File Id="File_WiFiGo_Watchdog_deps_json" Name="WiFiGo.Watchdog.deps.json" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.Watchdog.deps.json" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_Watchdog_dll" Directory="INSTALLFOLDER" Guid="{4a469fb1-6b35-3674-be3a-7c3f702c4b32}">
+      <File Id="File_WiFiGo_Watchdog_dll" Name="WiFiGo.Watchdog.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.Watchdog.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_Watchdog_exe" Directory="INSTALLFOLDER" Guid="{3f6eed76-c0eb-3fa0-87e0-4dea6062b494}">
+      <File Id="File_WiFiGo_Watchdog_exe" Name="WiFiGo.Watchdog.exe" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.Watchdog.exe" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WiFiGo_Watchdog_runtimeconfig_json" Directory="INSTALLFOLDER" Guid="{6f499dbe-cbad-b565-69af-391417d8a9dc}">
+      <File Id="File_WiFiGo_Watchdog_runtimeconfig_json" Name="WiFiGo.Watchdog.runtimeconfig.json" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WiFiGo.Watchdog.runtimeconfig.json" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WinDivert_dll" Directory="INSTALLFOLDER" Guid="{48c2a7db-7d85-8b39-89a6-fceca828cbc4}">
+      <File Id="File_WinDivert_dll" Name="WinDivert.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WinDivert.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WinDivert64_sys" Directory="INSTALLFOLDER" Guid="{32e338fd-32bc-30c8-d4da-cb2d3be272a3}">
+      <File Id="File_WinDivert64_sys" Name="WinDivert64.sys" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WinDivert64.sys" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WindowsBase_dll" Directory="INSTALLFOLDER" Guid="{27ef1f45-4489-0bb2-146f-a63f02c5442a}">
+      <File Id="File_WindowsBase_dll" Name="WindowsBase.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WindowsBase.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WindowsFormsIntegration_dll" Directory="INSTALLFOLDER" Guid="{938038c0-df4d-558d-ed13-e460baa786bf}">
+      <File Id="File_WindowsFormsIntegration_dll" Name="WindowsFormsIntegration.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WindowsFormsIntegration.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_WinRT_Runtime_dll" Directory="INSTALLFOLDER" Guid="{23922cfc-8bae-a0b1-f540-2b66d65df279}">
+      <File Id="File_WinRT_Runtime_dll" Name="WinRT.Runtime.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\WinRT.Runtime.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_wpfgfx_cor3_dll" Directory="INSTALLFOLDER" Guid="{fb9368a8-3344-c540-27b5-b03375cfb063}">
+      <File Id="File_wpfgfx_cor3_dll" Name="wpfgfx_cor3.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\wpfgfx_cor3.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_zh_Hans" Guid="{313690be-4bb5-19fc-5daf-0985e1cdfcc8}">
+      <File Id="File_zh_Hans_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_PresentationCore_resources_dll" Directory="Dir_zh_Hans" Guid="{b0907383-272b-d89c-d979-e39691f4f9df}">
+      <File Id="File_zh_Hans_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_PresentationFramework_resources_dll" Directory="Dir_zh_Hans" Guid="{58ef735a-7b03-d8c6-8375-5476e475a991}">
+      <File Id="File_zh_Hans_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_PresentationUI_resources_dll" Directory="Dir_zh_Hans" Guid="{6ea7dad9-de18-5bf2-bfc6-1469e56bf4e0}">
+      <File Id="File_zh_Hans_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_ReachFramework_resources_dll" Directory="Dir_zh_Hans" Guid="{766f864c-2845-afd1-7319-b3f554116405}">
+      <File Id="File_zh_Hans_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_zh_Hans" Guid="{7b8665b9-030b-547c-05f3-783922933ee1}">
+      <File Id="File_zh_Hans_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_System_Windows_Forms_Design_resources_dll" Directory="Dir_zh_Hans" Guid="{72f7afdb-d3a9-73f5-e562-549014bb0247}">
+      <File Id="File_zh_Hans_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_zh_Hans" Guid="{e8e8702b-4d7d-5468-4b06-d5e5f9d3d709}">
+      <File Id="File_zh_Hans_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_System_Windows_Forms_resources_dll" Directory="Dir_zh_Hans" Guid="{ab3cf010-068a-8584-9f72-bd5d2c21e43c}">
+      <File Id="File_zh_Hans_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_zh_Hans" Guid="{5f75dc46-624d-2f9c-31be-1b1a1930331d}">
+      <File Id="File_zh_Hans_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_System_Xaml_resources_dll" Directory="Dir_zh_Hans" Guid="{73698668-2eaf-9960-d53e-0586b7a992c2}">
+      <File Id="File_zh_Hans_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_UIAutomationClient_resources_dll" Directory="Dir_zh_Hans" Guid="{8218a27e-65aa-c35d-9be2-776846af7327}">
+      <File Id="File_zh_Hans_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_UIAutomationClientSideProviders_resources_dll" Directory="Dir_zh_Hans" Guid="{2dbac5bf-6126-abc4-6965-206591cb840c}">
+      <File Id="File_zh_Hans_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_UIAutomationProvider_resources_dll" Directory="Dir_zh_Hans" Guid="{0437e352-2a6f-039c-75b8-317aa5c63871}">
+      <File Id="File_zh_Hans_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_UIAutomationTypes_resources_dll" Directory="Dir_zh_Hans" Guid="{4fbf1a43-9538-75b2-3c2f-659d1c09596b}">
+      <File Id="File_zh_Hans_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_WindowsBase_resources_dll" Directory="Dir_zh_Hans" Guid="{b8e35e3d-5cf0-5598-45a5-6bd2bb3cfaba}">
+      <File Id="File_zh_Hans_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hans_WindowsFormsIntegration_resources_dll" Directory="Dir_zh_Hans" Guid="{c9115621-7f17-d937-2842-2db92e876786}">
+      <File Id="File_zh_Hans_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hans\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_Microsoft_VisualBasic_Forms_resources_dll" Directory="Dir_zh_Hant" Guid="{a8b89ab1-27bc-f748-2662-8ccd774ca657}">
+      <File Id="File_zh_Hant_Microsoft_VisualBasic_Forms_resources_dll" Name="Microsoft.VisualBasic.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\Microsoft.VisualBasic.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_PresentationCore_resources_dll" Directory="Dir_zh_Hant" Guid="{86cbc526-e839-851e-54a8-08a9f77a8618}">
+      <File Id="File_zh_Hant_PresentationCore_resources_dll" Name="PresentationCore.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\PresentationCore.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_PresentationFramework_resources_dll" Directory="Dir_zh_Hant" Guid="{abdc01a3-3cac-fb08-1916-2b6680c90567}">
+      <File Id="File_zh_Hant_PresentationFramework_resources_dll" Name="PresentationFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\PresentationFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_PresentationUI_resources_dll" Directory="Dir_zh_Hant" Guid="{719179a7-598b-e3ff-3a97-036133f804c4}">
+      <File Id="File_zh_Hant_PresentationUI_resources_dll" Name="PresentationUI.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\PresentationUI.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_ReachFramework_resources_dll" Directory="Dir_zh_Hant" Guid="{a0a4af4d-1b47-41b9-6704-fc7a22499ca9}">
+      <File Id="File_zh_Hant_ReachFramework_resources_dll" Name="ReachFramework.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\ReachFramework.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_System_Windows_Controls_Ribbon_resources_dll" Directory="Dir_zh_Hant" Guid="{fb30641f-c889-3bd1-b106-b892717ad232}">
+      <File Id="File_zh_Hant_System_Windows_Controls_Ribbon_resources_dll" Name="System.Windows.Controls.Ribbon.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\System.Windows.Controls.Ribbon.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_System_Windows_Forms_Design_resources_dll" Directory="Dir_zh_Hant" Guid="{b6e2ba01-e11d-9ec9-de22-b854832660ca}">
+      <File Id="File_zh_Hant_System_Windows_Forms_Design_resources_dll" Name="System.Windows.Forms.Design.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\System.Windows.Forms.Design.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_System_Windows_Forms_Primitives_resources_dll" Directory="Dir_zh_Hant" Guid="{243c59d3-284a-c38a-56ee-dcc51b1bb767}">
+      <File Id="File_zh_Hant_System_Windows_Forms_Primitives_resources_dll" Name="System.Windows.Forms.Primitives.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\System.Windows.Forms.Primitives.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_System_Windows_Forms_resources_dll" Directory="Dir_zh_Hant" Guid="{efef1b6e-1a70-c4cb-64f4-d605080e5e16}">
+      <File Id="File_zh_Hant_System_Windows_Forms_resources_dll" Name="System.Windows.Forms.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\System.Windows.Forms.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_System_Windows_Input_Manipulations_resources_dll" Directory="Dir_zh_Hant" Guid="{018bcb86-116a-0bb0-910a-266e440abe4f}">
+      <File Id="File_zh_Hant_System_Windows_Input_Manipulations_resources_dll" Name="System.Windows.Input.Manipulations.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\System.Windows.Input.Manipulations.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_System_Xaml_resources_dll" Directory="Dir_zh_Hant" Guid="{407c6e39-6bd7-394a-0a02-a36fd9efac2c}">
+      <File Id="File_zh_Hant_System_Xaml_resources_dll" Name="System.Xaml.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\System.Xaml.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_UIAutomationClient_resources_dll" Directory="Dir_zh_Hant" Guid="{b9f69e87-28be-6c8a-1f36-839a680754cf}">
+      <File Id="File_zh_Hant_UIAutomationClient_resources_dll" Name="UIAutomationClient.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\UIAutomationClient.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_UIAutomationClientSideProviders_resources_dll" Directory="Dir_zh_Hant" Guid="{d14ca635-fb4c-c267-771c-8342d1abe95c}">
+      <File Id="File_zh_Hant_UIAutomationClientSideProviders_resources_dll" Name="UIAutomationClientSideProviders.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\UIAutomationClientSideProviders.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_UIAutomationProvider_resources_dll" Directory="Dir_zh_Hant" Guid="{775ba36c-8634-37fb-786b-c5e46c037325}">
+      <File Id="File_zh_Hant_UIAutomationProvider_resources_dll" Name="UIAutomationProvider.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\UIAutomationProvider.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_UIAutomationTypes_resources_dll" Directory="Dir_zh_Hant" Guid="{9ecb1e20-2526-be5b-d34a-8a3011320141}">
+      <File Id="File_zh_Hant_UIAutomationTypes_resources_dll" Name="UIAutomationTypes.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\UIAutomationTypes.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_WindowsBase_resources_dll" Directory="Dir_zh_Hant" Guid="{7a6a57de-3d7f-14a2-87c6-2c6d7d71bf5b}">
+      <File Id="File_zh_Hant_WindowsBase_resources_dll" Name="WindowsBase.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\WindowsBase.resources.dll" KeyPath="yes" />
+    </Component>
+    <Component Bitness="always64" Id="Cmp_zh_Hant_WindowsFormsIntegration_resources_dll" Directory="Dir_zh_Hant" Guid="{e3982a69-2a5f-0bf7-234a-7b4665ea2fff}">
+      <File Id="File_zh_Hant_WindowsFormsIntegration_resources_dll" Name="WindowsFormsIntegration.resources.dll" Source="C:\Users\admin\Desktop\wifiGO\artifacts\win-x64\zh-Hant\WindowsFormsIntegration.resources.dll" KeyPath="yes" />
+    </Component>
+    </ComponentGroup>
+    <Component Bitness="always64" Id="Cmp_StartMenu_Shortcut" Directory="AppMenuDir" Guid="{b451f77e-1791-8b98-4474-f1ec6f408ac1}">
+      <Shortcut Id="StartMenuApp" Name="WiFiGO" Description="共享校园网热点（防 Portal 检测）" Target="[INSTALLFOLDER]WiFiGo.App.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+      <RemoveFolder Id="RemoveAppMenuFolder" Directory="AppMenuDir" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\WiFiGO\Installer" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="WiFiGO">
+        <Directory Id="Dir_config" Name="config" />
+        <Directory Id="Dir_cs" Name="cs" />
+        <Directory Id="Dir_de" Name="de" />
+        <Directory Id="Dir_es" Name="es" />
+        <Directory Id="Dir_fr" Name="fr" />
+        <Directory Id="Dir_it" Name="it" />
+        <Directory Id="Dir_ja" Name="ja" />
+        <Directory Id="Dir_ko" Name="ko" />
+        <Directory Id="Dir_native" Name="native" />
+        <Directory Id="Dir_pl" Name="pl" />
+        <Directory Id="Dir_pt_BR" Name="pt-BR" />
+        <Directory Id="Dir_ru" Name="ru" />
+        <Directory Id="Dir_tr" Name="tr" />
+        <Directory Id="Dir_zh_Hans" Name="zh-Hans" />
+        <Directory Id="Dir_zh_Hant" Name="zh-Hant" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuDir" Name="WiFiGO" />
+    </StandardDirectory>
+  </Package>
+</Wix>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.4.0</Version>
+    <Product>WiFiGO</Product>
+    <ApplicationIcon>assets\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WiFiGo.Core/WiFiGo.Core.csproj" />
+    <ProjectReference Include="../WiFiGo.Hotspot/WiFiGo.Hotspot.csproj" />
+    <ProjectReference Include="../WiFiGo.Probe/WiFiGo.Probe.csproj" />
+    <ProjectReference Include="../WiFiGo.PacketEngine/WiFiGo.PacketEngine.csproj" />
+    <ProjectReference Include="../WiFiGo.Features/WiFiGo.Features.csproj" />
+    <ProjectReference Include="../WiFiGo.DnsProxy/WiFiGo.DnsProxy.csproj" />
+    <ProjectReference Include="../WiFiGo.Shaping/WiFiGo.Shaping.csproj" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 默认配置随程序输出（首启回退：AppContext.BaseDirectory\config\） -->
+    <Content Include="config\settings.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="config\dns-blacklist.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 应用图标：嵌入程序集（窗口 Icon="/assets/icon.ico"）；exe/任务栏图标由 ApplicationIcon 提供 -->
+    <Resource Include="assets\icon.ico" />
+  </ItemGroup>
+</Project>

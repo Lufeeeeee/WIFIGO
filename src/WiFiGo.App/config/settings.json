@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "hotspot": {
+    "ssid": "ChinaNet-8F3A",
+    "passphrase": "WiFiGo#2026",
+    "band": "5g",
+    "maxClients": 3,
+    "autoRestart": true,
+    "reapplyMacOnStart": true
+  },
+  "wan": {
+    "interfaceAlias": "",
+    "autoDetect": true,
+    "keepMacStable": true,
+    "passthroughCidrs": ["172.24.9.106/32"]
+  },
+  "features": {
+    "ttl": {
+      "enabled": true,
+      "targetV4": 128,
+      "targetV6": 64,
+      "rewriteInbound": true,
+      "preserveIcmpEmbedded": true
+    },
+    "ipId": {
+      "enabled": true,
+      "zeroWhenDf": true
+    },
+    "tcpTimestamp": {
+      "enabled": true,
+      "clockHz": 1000,
+      "randomStart": true,
+      "maxForwardJumpMs": 60000
+    },
+    "tcpOption": {
+      "enabled": true,
+      "mss": 1460,
+      "windowScale": 8,
+      "synTemplate": null
+    },
+    "tcpWindow": {
+      "enabled": true,
+      "synWindow": 65535
+    },
+    "tos": {
+      "enabled": true,
+      "preserveEf": true
+    },
+    "httpHeader": {
+      "enabled": true,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "acceptLanguage": "zh-CN,zh;q=0.9",
+      "maxPacketInspect": 1400
+    },
+    "tls": {
+      "enabled": true,
+      "mode": "whitelist",
+      "whitelistDomains": [],
+      "passthroughDomains": [],
+      "fuseThreshold": 3,
+      "fuseMinutes": 1440
+    },
+    "sni": {
+      "enabled": true,
+      "useDnsBlacklist": true
+    },
+    "h2": {
+      "enabled": false,
+      "initialWindowSize": 6291456,
+      "maxConcurrentStreams": 1000,
+      "maxFrameSize": 16384
+    },
+    "quic": {
+      "enabled": true,
+      "mode": "block"
+    },
+    "portPolicy": {
+      "enabled": true,
+      "blockPorts": [5223, 5228, 5230],
+      "blockP2P": true,
+      "blockDot": true
+    },
+    "probeGuard": {
+      "enabled": true,
+      "respondIcmpEcho": false
+    },
+    "ipv6": {
+      "enabled": true,
+      "mode": "disable-on-lan"
+    }
+  },
+  "dns": {
+    "listen": "192.168.137.1",
+    "listenLoopback": true,
+    "upstreams": ["223.5.5.5", "119.29.29.29"],
+    "stripEcs": true,
+    "ednsPayload": 1232,
+    "cacheSize": 8192,
+    "maxQps": 300,
+    "maxQpsPerDevice": 60,
+    "blacklistFile": "config/dns-blacklist.txt",
+    "captivePort": 80
+  },
+  "shaping": {
+    "maxTotalSessions": 300,
+    "hardMaxSessions": 450,
+    "maxPerDeviceSessions": 100,
+    "synPerSec": 60,
+    "synBurst": 120,
+    "perDeviceDownKbps": 8192,
+    "perDeviceUpKbps": 2048,
+    "adaptiveSessions": true
+  },
+  "safety": {
+    "maxRuntimeMinutes": 120,
+    "maxTransferMb": 8192,
+    "throttleDetect": true,
+    "throttleThresholdPercent": 30,
+    "autoRecoverOnCrash": true,
+    "confirmBeforeExit": true,
+    "emergencyHotkey": "Ctrl+Alt+Shift+X"
+  },
+  "logging": {
+    "level": "Info",
+    "persistToDisk": false,
+    "keepDays": 14,
+    "ringCapacity": 5000
+  }
+}

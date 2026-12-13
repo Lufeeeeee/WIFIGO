@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../WiFiGo.Core/WiFiGo.Core.csproj" />
+  </ItemGroup>
+</Project>

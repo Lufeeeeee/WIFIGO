@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WiFiGo.Core/WiFiGo.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('../../native/WinDivert.dll')">
+    <None Include="../../native/WinDivert.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../native/WinDivert64.sys" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../native/WinDivert64.sys')" />
+  </ItemGroup>
+</Project>

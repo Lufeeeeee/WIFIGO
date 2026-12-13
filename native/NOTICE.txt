@@ -1,0 +1,15 @@
+WinDivert 2.2.2 — 第三方组件占位说明
+
+本目录用于放置 WinDivert 原生库（WinDivert.dll / WinDivert64.sys）。
+WiFiGO 通过 P/Invoke 调用 WinDivert 实现内核旁路包改写。
+
+获取方式：
+  官方下载：https://www.secureworks.com/research/windivert
+  或 GitHub：https://github.com/bassosimone/winDivert/releases
+
+注意：
+  - WinDivert.dll 与 WinDivert64.sys 必须成对放置。
+  - 驱动加载需要管理员权限；无权限时应用进入 Degraded 模式（fail-open）。
+  - 本仓库不附带 WinDivert 二进制文件，需用户自行下载放置。
+
+许可证：WinDivert 采用 MIT 许可证，详见官方仓库。

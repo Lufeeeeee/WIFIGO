@@ -1,0 +1,88 @@
+# DNS 策略表（WiFiGO v1.2）
+# 格式： <action> <domain>
+#   block     -> 返回 0.0.0.0（AAAA 返回空）/ NXDOMAIN，用于推送心跳类域名
+#   captive   -> 返回 192.168.137.1，由本地 HTTP 服务代答"已联网"（FR-23）
+#                ★ 联网检测类域名必须用 captive，禁止用 block
+#   blockAAAA -> A 正常解析，AAAA 返回空
+#   allow     -> 强制放行（白名单，优先于 block）
+# 通配： *.example.com 匹配 example.com 及其所有子域
+
+# ============================================================
+# 一、Captive / 联网检测（必须代答，不能黑洞）
+#    黑洞化会让设备反复重试，产生周期性特征，且设备显示"无网络"
+# ============================================================
+captive captive.apple.com
+captive captive.g.aaplimg.com
+captive captive.apple.com.edgekey.net
+captive connectivitycheck.gstatic.com
+captive connectivitycheck.platform.hicloud.com
+captive www.msftconnecttest.com
+captive www.msftncsi.com
+captive ncs.nokia.com
+captive connect.rom.miui.com
+captive connectivitycheck.cn
+captive detectportal.firefox.com
+captive captiveportal.gstatic.com
+
+# ============================================================
+# 二、平台推送 / 心跳（block，上游零查询）
+# ============================================================
+
+# ---------- Apple ----------
+block courier.push.apple.com
+block courier-push-apple.com.akadns.net
+block push-apple.com.akadns.net
+block gateway.push.apple.com
+block feedback.push.apple.com
+blockAAAA init.ess.apple.com
+
+# ---------- Google ----------
+block mtalk.google.com
+block mtalk4.google.com
+block alt1-mtalk.google.com
+block alt2-mtalk.google.com
+
+# ---------- 小米 / Redmi ----------
+block api.miui.com
+block data.mistat.xiaomi.com
+block data.mistat.ranks.xiaomi.com
+block tracking.miui.com
+block sdkconfig.ad.xiaomi.com
+
+# ---------- 华为 / 荣耀 ----------
+block metrics1.data.hicloud.com
+block metrics2.data.hicloud.com
+block metrics.data.hicloud.com
+block logservice.hicloud.com
+block logservice1.hicloud.com
+
+# ---------- OPPO / vivo / 一加 ----------
+block iobe.dc.oppomobile.com
+block data.oppomobile.com
+block sg-vivo.com
+block api.vivo.com.cn
+
+# ---------- 三星 ----------
+block dpu.samsung.com
+block analytics.samsung.com
+
+# ---------- 微软（非连通性类） ----------
+block v10.events.data.microsoft.com
+block settings-win.data.microsoft.com
+
+# ---------- 通用统计 / 广告 ----------
+block app-measurement.com
+block graph.facebook.com
+block settings.crashlytics.com
+block api.amplitude.com
+block in.appcenter.ms
+
+# ============================================================
+# 三、强制放行（优先于 block）
+# ============================================================
+allow www.baidu.com
+allow *.qq.com
+allow *.weixin.qq.com
+# 校园网认证门户：绝不能拦截或改写
+allow 172.24.9.106
+allow *.fzrj.edu.cn

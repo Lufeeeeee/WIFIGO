@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../WiFiGo.Core/WiFiGo.Core.csproj" />
+    <ProjectReference Include="../WiFiGo.PacketEngine/WiFiGo.PacketEngine.csproj" />
+  </ItemGroup>
+</Project>

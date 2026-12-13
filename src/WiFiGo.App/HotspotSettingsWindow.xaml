@@ -1,0 +1,385 @@
+<Window x:Class="WiFiGo.App.HotspotSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WiFiGO · 设置" Width="840" Height="700" MinWidth="700" MinHeight="560"
+        Icon="/assets/icon.ico"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource WindowBg}" Foreground="{StaticResource TextPrimary}"
+        FontFamily="Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI" FontSize="13">
+    <Window.Resources>
+        <!-- 功能子块：浅底圆角容器 -->
+        <Style x:Key="FeatureBlock" TargetType="Border">
+            <Setter Property="Background" Value="#F8FAFC" />
+            <Setter Property="BorderBrush" Value="{StaticResource Divider}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style x:Key="SubHint" TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+            <Setter Property="FontSize" Value="11.5" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20,16,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 顶栏 -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="设置" FontSize="20" FontWeight="SemiBold" />
+                <TextBlock x:Name="PathText" Foreground="{StaticResource TextTertiary}" FontSize="12" Margin="0,3,0,0"
+                           TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="SaveButton" Content="保存" Click="Save" IsDefault="True"
+                        Style="{StaticResource PrimaryButton}" Padding="22,8" />
+                <Button Content="取消" Click="Cancel" IsCancel="True" Margin="10,0,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <!-- 校验反馈 -->
+        <Border x:Name="FeedbackWrap" Grid.Row="1" Background="{StaticResource WarningSoft}" BorderBrush="#F0DDB8"
+                BorderThickness="1" CornerRadius="9" Padding="12,8" Margin="0,0,0,10" Visibility="Collapsed">
+            <TextBlock x:Name="FeedbackText" Foreground="#8A6D1A" TextWrapping="Wrap" FontSize="12.5"
+                       AutomationProperties.LiveSetting="Polite" />
+        </Border>
+
+        <!-- 首启横幅 -->
+        <Border x:Name="FirstRunBannerWrap" Grid.Row="2" Background="{StaticResource InfoSoft}" BorderBrush="#C5E1F7"
+                BorderThickness="1" CornerRadius="9" Padding="12,8" Margin="0,0,0,10" Visibility="Collapsed">
+            <TextBlock x:Name="FirstRunBanner" TextWrapping="Wrap" FontSize="12.5" Foreground="#1864AB"
+                       Text="首次运行：以下为默认配置。请确认热点名称与密码（避免品牌词/默认名），然后保存。" />
+        </Border>
+
+        <TabControl Grid.Row="3">
+            <!-- ============ 热点 ============ -->
+            <TabItem Header="热点">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="热点名称" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Hotspot.Ssid, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,16,0" />
+                                <Label Grid.Column="2" Content="密码" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="3" Text="{Binding Hotspot.Passphrase, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource SubHint}" Text="8~63 字符；避免默认名与品牌词（防 D22 指纹）。" />
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="220" /><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="频段" Style="{StaticResource FieldLabel}" />
+                                <ComboBox Grid.Column="1" x:Name="BandInput" />
+                                <Label Grid.Column="2" Content="最大客户端" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="3" Text="{Binding Hotspot.MaxClients, UpdateSourceTrigger=PropertyChanged}" Width="90" HorizontalAlignment="Left" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource SubHint}" Text="频段受网卡能力约束：5G 不支持时回退 2.4G 并记 Warning。" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </TabItem>
+
+            <!-- ============ 网络（WAN） ============ -->
+            <TabItem Header="网络">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <CheckBox Content="自动探测上游网卡（AutoDetect）" IsChecked="{Binding Wan.AutoDetect}" FontWeight="SemiBold" />
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="260" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="网卡名" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Wan.InterfaceAlias, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource SubHint}" Text="自动探测关闭时生效：填网卡别名（如「以太网 2」）或 IfIndex。" />
+                            <Label Content="透传 CIDR（每行一条，命中则完全跳过处理）" Style="{StaticResource FieldLabel}" />
+                            <TextBox Height="96" x:Name="PassthroughCidrsText" TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto" AcceptsReturn="True"
+                                     VerticalContentAlignment="Top" FontFamily="Consolas" />
+                            <TextBlock Style="{StaticResource SubHint}" Text="默认 172.24.9.106/32（校园 Portal）。" />
+                            <Label Content="上游 MAC 策略" Style="{StaticResource FieldLabel}" Margin="0,12,0,3" />
+                            <CheckBox Content="KeepMacStable（保持物理 MAC，不随机化 WAN 侧）" IsChecked="{Binding Wan.KeepMacStable}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </TabItem>
+
+            <!-- ============ DNS ============ -->
+            <TabItem Header="DNS">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /><ColumnDefinition Width="130" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="监听地址" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Dns.Listen, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,16,0" />
+                                <Label Grid.Column="2" Content="代答端口" Style="{StaticResource FieldLabel}" />
+                                <ComboBox Grid.Column="3" x:Name="CaptivePortInput" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource SubHint}" Text="固定绑定热点网关 192.168.137.1，绝不监听 WAN 侧。" />
+                            <CheckBox Content="环回监听（127.0.0.1，便于本机调试）" IsChecked="{Binding Dns.ListenLoopback}" Margin="0,10,0,4" />
+                            <Label Content="上游 DNS（每行一条，轮转）" Style="{StaticResource FieldLabel}" />
+                            <TextBox Height="88" x:Name="UpstreamsText" TextWrapping="Wrap" AcceptsReturn="True"
+                                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" FontFamily="Consolas" />
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="150" /><ColumnDefinition Width="*" /><ColumnDefinition Width="150" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="缓存条目" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Dns.CacheSize, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,16,0" />
+                                <Label Grid.Column="2" Content="QPS/设备" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="3" Text="{Binding Dns.MaxQpsPerDevice, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Label Content="黑名单文件" Style="{StaticResource FieldLabel}" Margin="0,12,0,3" />
+                            <TextBlock Text="{Binding Dns.BlacklistFile}" Foreground="{StaticResource TextSecondary}"
+                                       TextWrapping="Wrap" FontSize="12" />
+                            <TextBlock Style="{StaticResource SubHint}" Text="格式：每行「动作 域名」，动作 ∈ block / allow / captive / blockAAAA；支持 *.后缀 通配；最长后缀优先。联网检测域名必须 captive（防 D24 误判）。" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </TabItem>
+
+            <!-- ============ 整形 ============ -->
+            <TabItem Header="整形">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="总会话上限" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Shaping.MaxTotalSessions, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,16,0" />
+                                <Label Grid.Column="2" Content="会话硬上限" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="3" Text="{Binding Shaping.HardMaxSessions, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="单设备会话" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Shaping.MaxPerDeviceSessions, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,16,0" />
+                                <Label Grid.Column="2" Content="SYN/秒" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="3" Text="{Binding Shaping.SynPerSec, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="SYN 突发" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Shaping.SynBurst, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,16,0" />
+                                <Label Grid.Column="2" Content="单设备下行 Kbps" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="3" Text="{Binding Shaping.PerDeviceDownKbps, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="单设备上行 Kbps" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Shaping.PerDeviceUpKbps, UpdateSourceTrigger=PropertyChanged}" Width="110" HorizontalAlignment="Left" />
+                            </Grid>
+                            <CheckBox Content="AdaptiveSessions（会话自适应伸缩）" IsChecked="{Binding Shaping.AdaptiveSessions}" Margin="0,12,0,4" />
+                            <TextBlock Style="{StaticResource SubHint}" Text="连接数与 SYN 速率限制（D26 突发流量特征收敛）；限速按单设备上下行 Kbps。" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </TabItem>
+
+            <!-- ============ 功能开关（分组卡片） ============ -->
+            <TabItem Header="功能">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <!-- 基础指纹 -->
+                            <Grid Margin="0,0,0,8">
+                                <Border Style="{StaticResource AccentBar}" HorizontalAlignment="Left" />
+                                <TextBlock Text="基础指纹" Style="{StaticResource SectionTitle}" Margin="12,0,0,0" />
+                            </Grid>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="TtlNormalizer · TTL/HopLimit 归一" IsChecked="{Binding Features.Ttl.Enabled}" FontWeight="SemiBold" />
+                                    <Grid Margin="0,6,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="210" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Label Grid.Column="0" Content="目标 TTL（IPv4）" Style="{StaticResource FieldLabel}" />
+                                        <TextBox Grid.Column="1" Text="{Binding Features.Ttl.TargetV4, UpdateSourceTrigger=PropertyChanged}" Width="90" HorizontalAlignment="Left" />
+                                    </Grid>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="210" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Label Grid.Column="0" Content="目标 HopLimit（IPv6）" Style="{StaticResource FieldLabel}" />
+                                        <TextBox Grid.Column="1" Text="{Binding Features.Ttl.TargetV6, UpdateSourceTrigger=PropertyChanged}" Width="90" HorizontalAlignment="Left" />
+                                    </Grid>
+                                    <CheckBox Content="RewriteInbound（入站方向也归一）" IsChecked="{Binding Features.Ttl.RewriteInbound}" Margin="0,8,0,0" />
+                                    <CheckBox Content="PreserveIcmpEmbedded（保留 ICMP 内嵌头归一）" IsChecked="{Binding Features.Ttl.PreserveIcmpEmbedded}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="IpIdNormalizer · IP ID 归零" IsChecked="{Binding Features.IpId.Enabled}" FontWeight="SemiBold" />
+                                    <CheckBox Content="ZeroWhenDf（仅 DF 置位时归零，避免影响分片重组）" IsChecked="{Binding Features.IpId.ZeroWhenDf}" Margin="0,8,0,0" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D2：消除 IP ID 递增/随机指纹。" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- TCP 行为 -->
+                            <Grid Margin="0,6,0,8">
+                                <Border Style="{StaticResource AccentBar}" HorizontalAlignment="Left" />
+                                <TextBlock Text="TCP 行为" Style="{StaticResource SectionTitle}" Margin="12,0,0,0" />
+                            </Grid>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="TcpTimestampNormalizer · TSval 线性化" IsChecked="{Binding Features.TcpTimestamp.Enabled}" FontWeight="SemiBold" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D3：按 LifecycleKeeper 时钟重写 TSval/TSecr，消除跨设备时钟指纹。" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="TcpOptionNormalizer · 选项模板重排" IsChecked="{Binding Features.TcpOption.Enabled}" FontWeight="SemiBold" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D4：SYN 选项序列对齐统一模板（MSS/WS/SACK 顺序与取值）。" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="TcpWindowNormalizer · 窗口归一" IsChecked="{Binding Features.TcpWindow.Enabled}" FontWeight="SemiBold" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D14：SYN 窗口统一为模板值，消除网卡/驱动指纹。" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}" Margin="0">
+                                <StackPanel>
+                                    <CheckBox Content="TosNormalizer · TOS/ECN 归一" IsChecked="{Binding Features.Tos.Enabled}" FontWeight="SemiBold" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D14：普通包 TOS=0；EF（语音）保留，避免破坏实时业务。" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 应用层 -->
+                            <Grid Margin="0,14,0,8">
+                                <Border Style="{StaticResource AccentBar}" HorizontalAlignment="Left" />
+                                <TextBlock Text="应用层" Style="{StaticResource SectionTitle}" Margin="12,0,0,0" />
+                            </Grid>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="HttpHeaderNormalizer · UA/头部归一" IsChecked="{Binding Features.HttpHeader.Enabled}" FontWeight="SemiBold" />
+                                    <Label Content="目标 User-Agent" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Text="{Binding Features.HttpHeader.UserAgent, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D5：等长替换 User-Agent 等头部，消除浏览器指纹差异。" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="TlsHelloNormalizer · TLS 指纹归一（JA3）" IsChecked="{Binding Features.Tls.Enabled}" FontWeight="SemiBold" />
+                                    <Grid Margin="0,6,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="130" /><ColumnDefinition Width="200" /></Grid.ColumnDefinitions>
+                                        <Label Grid.Column="0" Content="模式" Style="{StaticResource FieldLabel}" />
+                                        <ComboBox Grid.Column="1" x:Name="TlsModeInput" />
+                                    </Grid>
+                                    <Grid Margin="0,6,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="230" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Label Grid.Column="0" Content="熔断阈值（次/日）" Style="{StaticResource FieldLabel}" />
+                                        <TextBox Grid.Column="1" Text="{Binding Features.Tls.FuseThreshold, UpdateSourceTrigger=PropertyChanged}" Width="90" HorizontalAlignment="Left" />
+                                    </Grid>
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D11：重排 cipher/扩展/groups 顺序；超阈值自动熔断（放弃归一保连通）。" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="SniPolicy · SNI 处置策略" IsChecked="{Binding Features.Sni.Enabled}" FontWeight="SemiBold" />
+                                    <CheckBox Content="UseDnsBlacklist（复用 DNS 黑名单判定 SNI）" IsChecked="{Binding Features.Sni.UseDnsBlacklist}" Margin="0,8,0,0" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D15：按黑白名单放行/拦截 ClientHello 中的 SNI。" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}" Margin="0">
+                                <StackPanel>
+                                    <CheckBox Content="H2SettingsNormalizer · HTTP/2 设置帧归一" IsChecked="{Binding Features.H2.Enabled}" FontWeight="SemiBold" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D12：HTTP/2 SETTINGS 帧参数对齐，消除 h2 指纹。" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 网络策略 -->
+                            <Grid Margin="0,14,0,8">
+                                <Border Style="{StaticResource AccentBar}" HorizontalAlignment="Left" />
+                                <TextBlock Text="网络策略" Style="{StaticResource SectionTitle}" Margin="12,0,0,0" />
+                            </Grid>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="QuicPolicy · QUIC/UDP-443 处置" IsChecked="{Binding Features.Quic.Enabled}" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="QuicModeInput" Width="160" HorizontalAlignment="Left" Margin="0,6,0,0" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D12：QUIC 走 UDP 443，TLS 归一覆盖不到——block 或 allow 需明确。" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="PortPolicy · 端口策略" IsChecked="{Binding Features.PortPolicy.Enabled}" FontWeight="SemiBold" />
+                                    <Label Content="阻断端口（每行一个）" Style="{StaticResource FieldLabel}" />
+                                    <TextBox Height="80" x:Name="BlockPortsText" TextWrapping="Wrap" AcceptsReturn="True"
+                                             VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" FontFamily="Consolas" />
+                                    <CheckBox Content="BlockP2P（阻断 P2P 常用端口）" IsChecked="{Binding Features.PortPolicy.BlockP2P}" Margin="0,8,0,0" />
+                                    <CheckBox Content="BlockDot（阻断 853/DoT）" IsChecked="{Binding Features.PortPolicy.BlockDot}" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D13：命中端口的连接直接丢弃（如 Portal 探测端口）。" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}">
+                                <StackPanel>
+                                    <CheckBox Content="ProbeGuard · 入站探测拦截" IsChecked="{Binding Features.ProbeGuard.Enabled}" FontWeight="SemiBold" />
+                                    <CheckBox Content="RespondIcmpEcho（响应 Ping，便于局域网测活）" IsChecked="{Binding Features.ProbeGuard.RespondIcmpEcho}" Margin="0,8,0,0" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="D13：拦截来自 WAN 侧的入站扫描/探测包（nmap 等）。" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource FeatureBlock}" Margin="0">
+                                <StackPanel>
+                                    <CheckBox Content="Ipv6Controller · IPv6 处置（D9）" IsChecked="{Binding Features.Ipv6.Enabled}" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="Ipv6ModeInput" Width="200" HorizontalAlignment="Left" Margin="0,6,0,0" />
+                                    <TextBlock Style="{StaticResource SubHint}" Text="keep / disable-on-lan / disable-all：防止 IPv6 绕过共享策略外泄。" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </TabItem>
+
+            <!-- ============ 安全 ============ -->
+            <TabItem Header="安全">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="150" /><ColumnDefinition Width="*" /><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="最大运行分钟" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Safety.MaxRuntimeMinutes, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,16,0" />
+                                <Label Grid.Column="2" Content="最大传输 MB" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="3" Text="{Binding Safety.MaxTransferMb, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <CheckBox Content="ThrottleDetect（限速检测）" IsChecked="{Binding Safety.ThrottleDetect}" Margin="0,12,0,4" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="150" /><ColumnDefinition Width="200" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="限速阈值 %" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Safety.ThrottleThresholdPercent, UpdateSourceTrigger=PropertyChanged}" Width="90" HorizontalAlignment="Left" />
+                            </Grid>
+                            <CheckBox Content="AutoRecoverOnCrash（崩溃自动恢复）" IsChecked="{Binding Safety.AutoRecoverOnCrash}" Margin="0,12,0,4" />
+                            <CheckBox Content="ConfirmBeforeExit（退出前确认）" IsChecked="{Binding Safety.ConfirmBeforeExit}" Margin="0,6" />
+                            <Label Content="紧急停止热键" Style="{StaticResource FieldLabel}" Margin="0,12,0,3" />
+                            <TextBox Text="{Binding Safety.EmergencyHotkey, UpdateSourceTrigger=PropertyChanged}" Width="220" HorizontalAlignment="Left" />
+                            <TextBlock Style="{StaticResource SubHint}" Text="格式 Ctrl+Alt+Shift+X；触发 = 立即停止热点并还原 12 项系统设置。" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </TabItem>
+
+            <!-- ============ 日志 ============ -->
+            <TabItem Header="日志">
+                <Border Style="{StaticResource Card}" Margin="0,4,0,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="200" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="日志级别" Style="{StaticResource FieldLabel}" />
+                                <ComboBox Grid.Column="1" x:Name="LogLevelInput" />
+                            </Grid>
+                            <TextBlock Style="{StaticResource SubHint}" Text="日志只进内存环形缓冲，导出仅在你手动点击时落盘（FR-28 无痕运行）。" />
+                            <CheckBox Content="日志持久化到磁盘" IsChecked="{Binding Logging.PersistToDisk}" Margin="0,12,0,4" />
+                            <Grid Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="200" /><ColumnDefinition Width="*" /><ColumnDefinition Width="200" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Label Grid.Column="0" Content="保留天数" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="1" Text="{Binding Logging.KeepDays, UpdateSourceTrigger=PropertyChanged}" />
+                                <Label Grid.Column="2" Content="环形容量" Style="{StaticResource FieldLabel}" />
+                                <TextBox Grid.Column="3" Text="{Binding Logging.RingCapacity, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

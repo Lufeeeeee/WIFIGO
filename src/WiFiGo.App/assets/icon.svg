@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/0000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19A8BE"/>
+      <stop offset="1" stop-color="#0B7285"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- 圆角方底（squircle）+ 青蓝渐变 + 顶部高光 -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#sheen)"/>
+  <!-- Wi-Fi 信号（三弧 + 圆点），白色圆头描边 -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round">
+    <path d="M 86.6 215.5 A 228 228 0 0 1 425.4 215.5"/>
+    <path d="M 138.6 262.3 A 158 158 0 0 1 373.4 262.3"/>
+    <path d="M 190.6 309.1 A 88 88 0 0 1 321.4 309.1"/>
+  </g>
+  <circle cx="256" cy="368" r="26" fill="#FFFFFF"/>
+</svg>
